@@ -22,12 +22,19 @@
     font-size: 8.8pt;
   }
   .header {
-    border-bottom: 2px solid #009EE0;
+    border-bottom: 2.5px solid #009EE0;
     padding-bottom: 6px;
     margin-bottom: 8px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
+  }
+  .header-logo {
+    height: 36px;
+    width: auto;
+    display: block;
+    flex-shrink: 0;
   }
   .header-mini {
     border-bottom: 1.5px solid #009EE0;
@@ -43,35 +50,37 @@
     flex: 1;
   }
   .header-inst {
-    font-size: 8pt;
+    font-size: 7.6pt;
     font-weight: 700;
-    color: #0c4a6e;
+    color: #0f172a;
     text-transform: uppercase;
     letter-spacing: 0.5px;
   }
   .header-course {
-    font-size: 11pt;
+    font-size: 10.5pt;
     font-weight: 800;
-    color: #0284c7;
+    color: #009EE0;
     margin-top: 1px;
   }
   .header-subtitle {
-    font-size: 7.6pt;
-    color: #64748b;
+    font-size: 7.5pt;
+    color: #475569;
   }
   .header-badge {
     background: #f0f9ff;
-    border: 1px solid #bae6fd;
-    color: #0369a1;
-    font-size: 7.5pt;
+    border: 1px solid #009EE0;
+    border-left: 3.5px solid #8DC63F;
+    color: #0f172a;
+    font-size: 7.4pt;
     font-weight: 700;
-    padding: 3px 7px;
+    padding: 4px 8px;
     border-radius: 5px;
     text-align: right;
   }
   .main-title {
     text-align: center;
-    background: linear-gradient(135deg, #0c4a6e, #0369a1);
+    background: linear-gradient(135deg, #0f172a, #0077b6);
+    border-bottom: 3px solid #8DC63F;
     color: #ffffff;
     padding: 9px 12px;
     border-radius: 6px;
@@ -312,6 +321,7 @@
 
   <!-- CABEÇALHO INSTITUCIONAL -->
   <header class="header">
+    <img class="header-logo" src="../../marca/arquivos/logo_bcc_horizontal_fundo_transparente_texto_preto.png" alt="Ciência da Computação — UNEMAT">
     <div class="header-left">
       <div class="header-inst">Universidade do Estado de Mato Grosso · UNEMAT</div>
       <div class="header-course">Bacharelado em Ciência da Computação</div>
