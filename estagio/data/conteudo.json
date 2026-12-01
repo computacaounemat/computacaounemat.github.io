@@ -124,7 +124,7 @@
       "tipo": "orientacao",
       "documento": "Coordenação de Estágio de Ciência da Computação — UNEMAT",
       "artigo": "Orientações de Assinatura Digital",
-      "texto": "Devido a instabilidades frequentes no portal Gov.br, recomenda-se utilizar a plataforma Autentique (https://autentique.com.br/), que é gratuita, ágil e altamente funcional. Certifique-se de posicionar as caixas de assinatura exatamente sobre as linhas reservadas para cada signatário no documento."
+      "texto": "São aceitas assinaturas eletrônicas via Autentique (https://autentique.com.br/) ou via conta gov.br (nível Prata ou Ouro). Devido a instabilidades eventuais no portal gov.br, recomenda-se utilizar a plataforma Autentique, gratuita e ágil. Certifique-se de posicionar as caixas de assinatura exatamente sobre as linhas reservadas para cada signatário no documento."
     },
     "preenchimento_estagio_interno": {
       "tipo": "procedimento",
@@ -207,19 +207,20 @@
     "documentoIndisponivel": "Arquivo ainda não disponibilizado."
   },
   "rodape": {
-    "ultimaAtualizacao": "25/09/2026",
+    "ultimaAtualizacao": "01/12/2026",
     "baseNormativa": [
       "PPC vigente do Bacharelado em Ciência da Computação",
       "Resolução nº 028/2012-CONEPE",
-      "Resolução nº 001/2024-CONEPE (Normatização Acadêmica)"
+      "Resolução nº 001/2024-CONEPE (Normatização Acadêmica)",
+      "Orientação Técnica nº 1/2026-NDE/Computação"
     ]
   },
   "links": {
     "sigaaUrl": "https://sigaa.unemat.br/sigaa/verTelaLogin.do",
-    "formulariosUrl": "https://bit.ly/FormulariosEstagioBCC",
+    "formulariosUrl": "https://computacaounemat.github.io/estagio/",
     "guiaVideosUrl": "https://bit.ly/EstagioECSBCCAIAROO",
     "autentiqueUrl": "https://autentique.com.br/",
-    "portalEstagioUrl": "https://ialxnder.fly.dev/estagio/entrar"
+    "portalEstagioUrl": "https://ialxnder.fly.dev/estagio"
   },
   "legislacao": [
     {
@@ -233,8 +234,8 @@
       "id": "res-001-2024",
       "titulo": "Resolução nº 001/2024-CONEPE",
       "descricao": "Institui a Normatização Acadêmica da UNEMAT Carlos Alberto Reyes Maldonado, incluindo regras sobre frequência, regime domiciliar e aproveitamento de estudos aplicáveis ao estágio.",
-      "arquivo": "estagio/legislacao/Normatização Acadêmica 001-2024 CONEPE.pdf",
-      "disponivel": true
+      "arquivo": null,
+      "disponivel": false
     },
     {
       "id": "ppc-computacao",
@@ -266,8 +267,8 @@
       "email": "chrystian.jheimes@unemat.br"
     },
     {
-      "papel": "Diretora Política, Pedagógica e Financeira (DPPF) — Campus de Alto Araguaia",
-      "nome": "Profa. Dra. Marilena Inácio de Souza",
+      "papel": "Diretor Político, Pedagógico e Financeiro (DPPF) — Campus de Alto Araguaia",
+      "nome": "Prof. Dr. Caio Cesar Enside de Abreu",
       "email": "dppf.aia@unemat.br"
     }
   ],
@@ -309,8 +310,9 @@
       ],
       "totalPontos": "10,00",
       "observacoes": [
+        "Prazo padrão recomendado: até a 4ª semana do semestre (nenhuma hora de estágio é computada antes da aprovação e assinatura do TCE).",
         "Lembre-se: no Plano de Atividades NÃO DEVE CONSTAR FERIADOS.",
-        "Somente serão aceitos os formulários obtidos no Ambiente Virtual de Aprendizagem (SIGAA).",
+        "Utilize os formulários oficiais do Guia de Estágio (https://computacaounemat.github.io/estagio/) ou do Portal de Estágio (https://ialxnder.fly.dev/estagio).",
         "Postar somente a versão PDF dos formulários (ENVIAR SOMENTE ARQUIVOS EM PDF)."
       ]
     },
