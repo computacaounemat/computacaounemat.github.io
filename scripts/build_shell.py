@@ -41,6 +41,7 @@ PAGES: list[PageSpec] = [
     PageSpec("marca/index.html", "marca", "../", "Marca do Curso"),
     PageSpec("secomp/index.html", "secomp", "../", "SECOMP 2026"),
     PageSpec("eventos/index.html", "eventos", "../", "Memória de Eventos"),
+    PageSpec("laboratorios/index.html", "laboratorios", "../", "Laboratórios e Projetos"),
 ]
 
 
@@ -109,6 +110,7 @@ def render_open(spec: PageSpec) -> str:
         nav_link(f"{p}marca/", "fa-solid fa-palette", "#22d3ee", "Marca do Curso", active=(a == "marca")),
         nav_link(f"{p}secomp/", "fa-solid fa-microchip", "#c084fc", "SECOMP 2026", active=(a == "secomp")),
         nav_link(f"{p}eventos/", "fa-solid fa-clock-rotate-left", "#8DC63F", "Memória de Eventos", active=(a == "eventos")),
+        nav_link(f"{p}laboratorios/", "fa-solid fa-flask", "#22d3ee", "Laboratórios e Projetos", active=(a == "laboratorios")),
     ]
 
     online_systems_links = [

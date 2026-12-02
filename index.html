@@ -328,6 +328,7 @@ body {
           <li><a href="./marca/" class="bcc-nav-link"><i class="fa-solid fa-palette bcc-nav-icon" style="color:#22d3ee;" aria-hidden="true"></i><span>Marca do Curso</span></a></li>
           <li><a href="./secomp/" class="bcc-nav-link"><i class="fa-solid fa-microchip bcc-nav-icon" style="color:#c084fc;" aria-hidden="true"></i><span>SECOMP 2026</span></a></li>
           <li><a href="./eventos/" class="bcc-nav-link"><i class="fa-solid fa-clock-rotate-left bcc-nav-icon" style="color:#8DC63F;" aria-hidden="true"></i><span>Memória de Eventos</span></a></li>
+          <li><a href="./laboratorios/" class="bcc-nav-link"><i class="fa-solid fa-flask bcc-nav-icon" style="color:#22d3ee;" aria-hidden="true"></i><span>Laboratórios e Projetos</span></a></li>
       </ul>
       <p class="bcc-nav-group-label">Sistemas Online</p>
       <ul class="bcc-nav-list">
@@ -388,6 +389,31 @@ body {
   </nav>
 
   <div id="conteudo"></div>
+
+  <section id="bcc-labs-destaque" aria-labelledby="bcc-labs-titulo" style="margin:24px 0 18px;padding:18px 20px;border-radius:12px;border:1px solid rgba(148,163,184,.35);background:rgba(15,23,42,.04);">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+      <div>
+        <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#0284c7;">Pesquisa, Inovação e Extensão</span>
+        <h2 id="bcc-labs-titulo" style="margin:2px 0 0;font-size:20px;">Laboratórios e Projetos Estratégicos (PIXEL · LIAC)</h2>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="https://ialxnder.fly.dev/pixel" target="_blank" rel="noopener noreferrer" style="padding:7px 12px;border-radius:8px;background:#0f172a;color:#fff;font-size:13px;font-weight:700;text-decoration:none;">Vitrine do PIXEL ↗</a>
+        <a href="https://juvsnt.github.io/projeto-liac/" target="_blank" rel="noopener noreferrer" style="padding:7px 12px;border-radius:8px;border:1px solid #0f172a;color:#0f172a;font-size:13px;font-weight:700;text-decoration:none;">Projeto LIAC (PJ305-2026) ↗</a>
+      </div>
+    </div>
+    <div id="bcc-labs-grid" style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));font-size:14px;line-height:1.45;">
+      <article style="padding:14px;border-radius:10px;border:1px solid rgba(148,163,184,.35);background:#fff;">
+        <h3 style="margin:0 0 6px;font-size:16px;">PIXEL — Laboratório de Inovação em IA e Computação Aplicada</h3>
+        <p style="margin:0 0 8px;">Projetos de pesquisa, desenvolvimento e extensão em IA, Visão Computacional e Ciência de Dados, com monografias e egressos publicados na vitrine.</p>
+        <a href="https://ialxnder.fly.dev/pixel" target="_blank" rel="noopener noreferrer" style="font-weight:700;">Explorar projetos e monografias ↗</a>
+      </article>
+      <article style="padding:14px;border-radius:10px;border:1px solid rgba(148,163,184,.35);background:#fff;">
+        <h3 style="margin:0 0 6px;font-size:16px;">Projeto LIAC — Extensão Vinculada ao PIXEL (PJ305-2026)</h3>
+        <p style="margin:0 0 8px;">Plataforma extensionista de soluções computacionais e transformação digital em Alto Araguaia e Rondonópolis, sob supervisão do Prof. Me. Juvenal Silva Neto.</p>
+        <a href="https://juvsnt.github.io/projeto-liac/projetos.html" target="_blank" rel="noopener noreferrer" style="font-weight:700;">Ver projetos da turma LIAC ↗</a>
+      </article>
+    </div>
+  </section>
 
   <p class="rodape-nota">“A definir”: docente ainda não designado; a informação será atualizada nesta página assim que confirmada pela Coordenação.</p>
 </main>
@@ -1128,6 +1154,26 @@ if (window.location.hash) {
 }
 
 render();
+})();
+
+(() => {
+  const grid = document.getElementById("bcc-labs-grid");
+  if (!grid || typeof fetch !== "function") return;
+  fetch("https://ialxnder.fly.dev/v1/pixel/publico", { mode: "cors" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (!data || !Array.isArray(data.destaques) || !data.destaques.length) return;
+      const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      grid.innerHTML = data.destaques.map((d) => {
+        const href = String(d.url || "").startsWith("/") ? "https://ialxnder.fly.dev" + d.url : String(d.url || "#");
+        return `<article style="padding:14px;border-radius:10px;border:1px solid rgba(148,163,184,.35);background:#fff;">
+          <h3 style="margin:0 0 6px;font-size:16px;">${esc(d.titulo)}</h3>
+          <p style="margin:0 0 8px;">${esc(d.resumo)}</p>
+          <a href="${esc(href)}" target="_blank" rel="noopener noreferrer" style="font-weight:700;">Acessar ↗</a>
+        </article>`;
+      }).join("");
+    })
+    .catch(() => {});
 })();
 </script>
 </body>

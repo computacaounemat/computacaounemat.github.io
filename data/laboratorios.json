@@ -1,0 +1,205 @@
+{
+  "titulo": "Laboratórios e Projetos — Ciência da Computação da UNEMAT",
+  "subtitulo": "Vitrine institucional dos laboratórios de pesquisa, inovação, automação e projetos de extensão vinculados ao Bacharelado em Ciência da Computação (Alto Araguaia e Rondonópolis).",
+  "atualizado_em": "2026-12-02",
+  "campi_disponiveis": [
+    "Alto Araguaia",
+    "Rondonópolis",
+    "Multicampi"
+  ],
+  "tipos_disponiveis": [
+    "Laboratório",
+    "Grupo de Pesquisa",
+    "Projeto de Extensão"
+  ],
+  "laboratorios": [
+    {
+      "id": "pixel",
+      "sigla": "PIXEL",
+      "nome_oficial": "Laboratório de Inovação em Inteligência Artificial e Computação Aplicada",
+      "tipo": "Laboratório",
+      "categorias": [
+        "Laboratório",
+        "Grupo de Pesquisa"
+      ],
+      "campi": [
+        "Alto Araguaia",
+        "Rondonópolis"
+      ],
+      "campus_texto": "Multicampi (Alto Araguaia e Rondonópolis)",
+      "registro_institucional": "Grupo de Pesquisa e Inovação · UNEMAT",
+      "coordenacao": "Prof. Dr. Carlos Alex Sander Juvêncio Gulo (líder) e Prof. Dr. Caio César Enside de Abreu (vice-líder)",
+      "resumo": "Grupo de pesquisa, desenvolvimento e extensão vinculado ao Bacharelado em Ciência da Computação da UNEMAT, unindo estudantes, orientandos e egressos na criação de soluções computacionais aplicadas.",
+      "linhas_atuacao": [
+        "Inteligência Artificial e Modelos Generativos",
+        "Visão Computacional e Processamento de Imagens",
+        "Ciência de Dados e Cidades Inteligentes",
+        "Extensão Tecnológica e Inclusão Digital"
+      ],
+      "destaques": [
+        "Vitrine pública integrada com projetos ativos, monografias, orientações e produções",
+        "Ação de extensão vinculada: Projeto LIAC (PJ305-2026)"
+      ],
+      "logo": "assets/img/logo_pixel.png",
+      "url": "https://ialxnder.fly.dev/pixel",
+      "links": [
+        {
+          "label": "Vitrine do PIXEL",
+          "url": "https://ialxnder.fly.dev/pixel"
+        },
+        {
+          "label": "Instagram @pixel.unemat",
+          "url": "https://www.instagram.com/pixel.unemat/"
+        }
+      ],
+      "status_dados": "verificado"
+    },
+    {
+      "id": "liac",
+      "sigla": "LIAC",
+      "nome_oficial": "Laboratório de Inovação e Aplicações Computacionais",
+      "tipo": "Projeto de Extensão",
+      "categorias": [
+        "Projeto de Extensão",
+        "Laboratório"
+      ],
+      "campi": [
+        "Alto Araguaia",
+        "Rondonópolis"
+      ],
+      "campus_texto": "Alto Araguaia e Rondonópolis (vinculado ao PIXEL)",
+      "registro_institucional": "Projeto de Extensão PJ305-2026 (2026–2027)",
+      "coordenacao": "Prof. Me. Juvenal Silva Neto",
+      "resumo": "Plataforma extensionista de soluções computacionais e transformação digital vinculada ao PIXEL/UNEMAT, dedicada à inclusão digital, capacitação tecnológica e desenvolvimento colaborativo de soluções computacionais com a comunidade.",
+      "linhas_atuacao": [
+        "Inclusão e cidadania digital",
+        "Capacitação tecnológica e oficinas",
+        "Desenvolvimento colaborativo de soluções em ACE"
+      ],
+      "destaques": [
+        "Código institucional PJ305-2026 (nota de avaliação 9,1)",
+        "Portfólio público de projetos desenvolvidos por discentes em ACE"
+      ],
+      "logo": "assets/img/logo_liac.png",
+      "url": "https://juvsnt.github.io/projeto-liac/",
+      "links": [
+        {
+          "label": "Página oficial do LIAC",
+          "url": "https://juvsnt.github.io/projeto-liac/"
+        },
+        {
+          "label": "Projetos LIAC",
+          "url": "https://juvsnt.github.io/projeto-liac/projetos.html"
+        }
+      ],
+      "status_dados": "verificado"
+    },
+    {
+      "id": "lese",
+      "sigla": "LESE",
+      "nome_oficial": "Laboratório de Eletrônica e Sistemas Embarcados",
+      "tipo": "Laboratório",
+      "categorias": [
+        "Laboratório"
+      ],
+      "campi": [
+        "Alto Araguaia"
+      ],
+      "campus_texto": "Alto Araguaia (CEPAIA, sala 81)",
+      "registro_institucional": "A confirmar com a coordenação do laboratório",
+      "coordenacao": "Prof. Dr. Fernando Yoiti Obana",
+      "resumo": "Laboratório dedicado a eletrônica, sistemas embarcados e prototipagem de hardware no Câmpus de Alto Araguaia. Ficha institucional em atualização junto à coordenação.",
+      "linhas_atuacao": [
+        "Eletrônica e Sistemas Embarcados"
+      ],
+      "destaques": [
+        "Parceiro institucional da SECOMP 2026"
+      ],
+      "logo": "assets/img/logo_lese.png",
+      "url": "",
+      "links": [],
+      "status_dados": "aguardando_validacao"
+    },
+    {
+      "id": "leia",
+      "sigla": "LEIA",
+      "nome_oficial": "Laboratório de Eletrônica Instrumental e Automação",
+      "tipo": "Laboratório",
+      "categorias": [
+        "Laboratório"
+      ],
+      "campi": [
+        "Rondonópolis"
+      ],
+      "campus_texto": "Rondonópolis",
+      "registro_institucional": "A confirmar com a coordenação do laboratório",
+      "coordenacao": "Prof. Dr. Max Robert Marinho",
+      "resumo": "Laboratório voltado a eletrônica instrumental, automação e atividades integradas com o curso. Ficha institucional em atualização junto à coordenação.",
+      "linhas_atuacao": [
+        "Eletrônica Instrumental e Automação"
+      ],
+      "destaques": [
+        "Parceiro institucional da SECOMP 2026"
+      ],
+      "logo": "assets/img/logo_leia.png",
+      "url": "",
+      "links": [],
+      "status_dados": "aguardando_validacao"
+    },
+    {
+      "id": "iris",
+      "sigla": "IRIS",
+      "nome_oficial": "IRIS — Inovação, Redes e Inclusão Social",
+      "tipo": "Laboratório",
+      "categorias": [
+        "Laboratório"
+      ],
+      "campi": [
+        "Alto Araguaia"
+      ],
+      "campus_texto": "Alto Araguaia",
+      "registro_institucional": "A confirmar com a coordenação do laboratório",
+      "coordenacao": "Prof. Me. Wesley Barbosa Thereza",
+      "resumo": "Laboratório e iniciativa voltada a inovação, redes de computadores e inclusão social. Ficha institucional em atualização junto à coordenação.",
+      "linhas_atuacao": [
+        "Inovação, Redes e Inclusão Social"
+      ],
+      "destaques": [
+        "Parceiro institucional da SECOMP 2026"
+      ],
+      "logo": "assets/img/logo_iris.png",
+      "url": "",
+      "links": [],
+      "status_dados": "aguardando_validacao"
+    },
+    {
+      "id": "criar",
+      "sigla": "CRIAR",
+      "nome_oficial": "Centro de Reciclagem e Inovação em Automação e Robótica",
+      "tipo": "Projeto de Extensão",
+      "categorias": [
+        "Projeto de Extensão",
+        "Laboratório"
+      ],
+      "campi": [
+        "Alto Araguaia",
+        "Rondonópolis"
+      ],
+      "campus_texto": "Alto Araguaia e Rondonópolis (detalhes a confirmar)",
+      "registro_institucional": "API/FAPEMAT 09/2020 (registro vigente a confirmar)",
+      "coordenacao": "Prof. Dr. Fernando Yoiti Obana, Prof. Dr. Max Robert Marinho e Prof. Me. Lucas Kriesel Sperotto",
+      "resumo": "Centro dedicado à reciclagem tecnológica, automação e robótica educacional e aplicada. Ficha institucional em atualização junto aos coordenadores.",
+      "linhas_atuacao": [
+        "Automação e Robótica",
+        "Reciclagem Tecnológica e Sustentabilidade"
+      ],
+      "destaques": [
+        "Parceiro institucional da SECOMP 2026"
+      ],
+      "logo": "assets/img/logo_criar.png",
+      "url": "",
+      "links": [],
+      "status_dados": "aguardando_validacao"
+    }
+  ]
+}
