@@ -250,11 +250,8 @@ def render_close(prefix: str) -> str:
             "    </div>",
             "  </div>",
             "</div>",
-            '<a href="https://ialxnder.fly.dev/mural/assistente" class="alx-voice-fab" target="_blank" rel="noopener noreferrer" aria-label="Fale com o ALXnder, assistente de voz do curso">',
-            '  <span aria-hidden="true">🎙️</span>',
-            "  <span>Fale com o ALXnder</span>",
-            "</a>",
             f'<script src="{prefix}assets/portal/portal-shell.js" defer></script>',
+            f'<script src="{prefix}assets/portal/alx-voice-widget.js" defer></script>',
             CLOSE_END,
         ]
     )
