@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rede Oficial de Egressos — Ciência da Computação — UNEMAT</title>
+  <meta name="description" content="Rede Oficial de Egressos do Bacharelado em Ciência da Computação da UNEMAT (Alto Araguaia e Rondonópolis): vagas, ponte para contratação, palestras, bancas, pós-graduação e parcerias com PIXEL, LIAC, CRIAR, LESE, LEIA e IRIS.">
+  <link rel="canonical" href="https://computacaounemat.github.io/egressos/">
+  <link rel="icon" type="image/svg+xml" href="../marca/arquivos/logo_bcc_vertical.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rede Oficial de Egressos — Ciência da Computação — UNEMAT">
+  <meta property="og:description" content="77º do Brasil no RUF 2026. Conecte-se à Rede Oficial de Egressos da Ciência da Computação da UNEMAT.">
+  <meta property="og:url" content="https://computacaounemat.github.io/egressos/">
+  <!-- BCC-PORTAL-HEAD:START -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../assets/portal/portal-shell.css">
+<!-- BCC-PORTAL-HEAD:END -->
+  <style>
+    @font-face {
+      font-family: 'Aller';
+      src: url('../selo77/assets/fonts/Aller_Std_Lt.ttf') format('truetype');
+      font-weight: 300; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Aller';
+      src: url('../selo77/assets/fonts/Aller_Std_Rg.ttf') format('truetype');
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Aller';
+      src: url('../selo77/assets/fonts/Aller_Std_Bd.ttf') format('truetype');
+      font-weight: 700; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Mesmerize';
+      src: url('../assets/fonts/mesmerize/mesmerize-light.ttf') format('truetype');
+      font-weight: 300; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Mesmerize';
+      src: url('../assets/fonts/mesmerize/mesmerize-bold.ttf') format('truetype');
+      font-weight: 700; font-style: normal; font-display: swap;
+    }
+
+    :root {
+      --bg: #0b0d0f;
+      --surface: #121820;
+      --surface-2: #161f29;
+      --border: #253242;
+      --cyan: #009EE0;
+      --green: #8DC63F;
+      --accent: #34d399;
+      --text: #f8fafc;
+      --text-soft: #cbd5e1;
+      --text-muted: #94a3b8;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top right, rgba(0, 158, 224, 0.08), transparent 45%), var(--bg);
+      color: var(--text);
+      font-family: 'Aller', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 2px;
+    }
+
+    .eg-wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+    .eg-card {
+      background: linear-gradient(180deg, rgba(22, 31, 41, 0.96), rgba(14, 20, 28, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+    }
+    .eg-badge {
+      display: inline-block;
+      background: rgba(141, 198, 63, 0.14);
+      color: var(--green);
+      border: 1px solid rgba(141, 198, 63, 0.35);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-family: 'Mesmerize', 'Aller', sans-serif;
+      font-size: 1.7rem;
+      line-height: 1.25;
+      margin: 0 0 10px;
+    }
+    .eg-lead { color: var(--text-soft); margin: 0 0 18px; }
+    .eg-benefits {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin: 0 0 18px;
+    }
+    .eg-benefit {
+      background: rgba(11, 13, 15, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .eg-benefit strong { color: var(--text); display: block; margin-bottom: 2px; }
+    .eg-selo-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(0, 158, 224, 0.08);
+      border: 1px solid rgba(0, 158, 224, 0.35);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 22px;
+      font-size: 0.92rem;
+      color: var(--text-soft);
+    }
+    .eg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 640px) {
+      .eg-grid { grid-template-columns: 1fr; }
+      .eg-card { padding: 20px; }
+    }
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin: 14px 0 6px;
+      color: var(--text-soft);
+    }
+    .eg-grid label { margin-top: 2px; }
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0b0d0f;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0, 158, 224, 0.2);
+    }
+    .eg-divider { border: 0; border-top: 1px solid var(--border); margin: 20px 0 14px; }
+    .eg-check {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+    .eg-check input { width: auto; margin-top: 4px; }
+    .eg-btn {
+      display: inline-block;
+      margin-top: 18px;
+      background: var(--green);
+      color: #081207;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 0.98rem;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+    }
+    .eg-btn-outline {
+      margin-top: 0;
+      background: transparent;
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+      padding: 8px 14px;
+      font-size: 0.88rem;
+    }
+    .eg-note {
+      margin-top: 12px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+<!-- BCC-PORTAL-SHELL:START -->
+<a class="bcc-skip-link" href="#bcc-conteudo-principal">Pular para o conteúdo principal</a>
+<div id="bcc-sidebar-overlay" class="bcc-sidebar-overlay" aria-hidden="true"></div>
+<div class="bcc-shell">
+  <aside id="bcc-sidebar" class="bcc-sidebar" aria-label="Menu principal do curso">
+    <div class="bcc-sidebar-brand">
+      <button type="button" id="bcc-btn-close-sidebar" class="bcc-close-btn" aria-label="Fechar menu">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <a href="../" class="bcc-brand-link">
+        <img src="../marca/arquivos/logo_bcc_horizontal_fundo_transparente_texto_branco.png" alt="Ciência da Computação — UNEMAT" class="bcc-brand-logo">
+        <span class="bcc-brand-sub">UNEMAT · Alto Araguaia &amp; Rondonópolis</span>
+      </a>
+    </div>
+    <nav class="bcc-nav" aria-label="Navegação do portal">
+      <p class="bcc-nav-group-label">Menu Principal</p>
+      <ul class="bcc-nav-list">
+          <li><a href="../" class="bcc-nav-link"><i class="fa-solid fa-calendar-days bcc-nav-icon" style="color:#8DC63F;" aria-hidden="true"></i><span>Horários 2027/1</span><span class="bcc-nav-badge bcc-nav-badge--green">Atual</span></a></li>
+          <li><a href="../horarios-2026-2/" class="bcc-nav-link"><i class="fa-solid fa-calendar-days bcc-nav-icon" style="color:#009EE0;" aria-hidden="true"></i><span>Horários 2026/2</span></a></li>
+          <li><a href="../guia/" class="bcc-nav-link"><i class="fa-solid fa-book-open bcc-nav-icon" style="color:#34d399;" aria-hidden="true"></i><span>Guia do Estudante</span></a></li>
+          <li><a href="../estagio/" class="bcc-nav-link"><i class="fa-solid fa-briefcase bcc-nav-icon" style="color:#38bdf8;" aria-hidden="true"></i><span>Guia do Estágio</span></a></li>
+          <li><a href="../tcc/" class="bcc-nav-link"><i class="fa-solid fa-graduation-cap bcc-nav-icon" style="color:#fbbf24;" aria-hidden="true"></i><span>Guia do TCC</span></a></li>
+          <li><a href="../marca/" class="bcc-nav-link"><i class="fa-solid fa-palette bcc-nav-icon" style="color:#22d3ee;" aria-hidden="true"></i><span>Marca do Curso</span></a></li>
+          <li><a href="../secomp/" class="bcc-nav-link"><i class="fa-solid fa-microchip bcc-nav-icon" style="color:#c084fc;" aria-hidden="true"></i><span>SECOMP 2026</span></a></li>
+          <li><a href="../eventos/" class="bcc-nav-link"><i class="fa-solid fa-clock-rotate-left bcc-nav-icon" style="color:#8DC63F;" aria-hidden="true"></i><span>Memória de Eventos</span></a></li>
+          <li><a href="../laboratorios/" class="bcc-nav-link"><i class="fa-solid fa-flask bcc-nav-icon" style="color:#22d3ee;" aria-hidden="true"></i><span>Laboratórios e Projetos</span></a></li>
+          <li><a href="../egressos/" class="bcc-nav-link is-active" aria-current="page"><i class="fa-solid fa-user-graduate bcc-nav-icon" style="color:#34d399;" aria-hidden="true"></i><span>Rede de Egressos</span></a></li>
+      </ul>
+      <p class="bcc-nav-group-label">Sistemas Online</p>
+      <ul class="bcc-nav-list">
+          <li><a href="https://ialxnder.fly.dev/mural" class="bcc-nav-link" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-tv bcc-nav-icon" style="color:#38bdf8;" aria-hidden="true"></i><span>Mural Digital</span></a></li>
+          <li><a href="https://ialxnder.fly.dev/estagio" class="bcc-nav-link" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-signature bcc-nav-icon" style="color:#38bdf8;" aria-hidden="true"></i><span>Portal de Estágio</span></a></li>
+          <li><a href="https://ialxnder.fly.dev/tcc" class="bcc-nav-link" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-book-bookmark bcc-nav-icon" style="color:#fbbf24;" aria-hidden="true"></i><span>Portal de TCC</span></a></li>
+          <li><a href="https://ialxnder.fly.dev/planos" class="bcc-nav-link" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-clipboard-check bcc-nav-icon" style="color:#34d399;" aria-hidden="true"></i><span>Validador de Planos</span></a></li>
+          <li><a href="https://ialxnder.fly.dev/camisetas" class="bcc-nav-link" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-shirt bcc-nav-icon" style="color:#22d3ee;" aria-hidden="true"></i><span>Camiseta BCC</span><span class="bcc-nav-badge">R$ 35</span></a></li>
+          <li><a href="https://sistema-unemat.vercel.app/" class="bcc-nav-link" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-computer bcc-nav-icon" style="color:#94a3b8;" aria-hidden="true"></i><span>Agenda de Laboratórios</span></a></li>
+          <li><a href="https://ialxnder.fly.dev/mural/assistente" class="bcc-nav-link" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-robot bcc-nav-icon" style="color:#38bdf8;" aria-hidden="true"></i><span>Assistente Virtual</span><span class="bcc-nav-badge bcc-nav-badge--cyan">iALXnder</span></a></li>
+      </ul>
+      <p class="bcc-nav-group-label">Links Externos</p>
+      <ul class="bcc-nav-list">
+          <li><a href="https://sigaa.unemat.br/sigaa/verTelaLogin.do" class="bcc-nav-link" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-building-columns bcc-nav-icon" style="color:#94a3b8;" aria-hidden="true"></i><span>SIGAA UNEMAT</span></a></li>
+          <li><a href="https://unemat.br/" class="bcc-nav-link" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-globe bcc-nav-icon" style="color:#94a3b8;" aria-hidden="true"></i><span>Portal UNEMAT</span></a></li>
+          <li><a href="https://www.instagram.com/computacao.unemataia/" class="bcc-nav-link" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram bcc-nav-icon" style="color:#34d399;" aria-hidden="true"></i><span>Instagram do Curso</span></a></li>
+      </ul>
+    </nav>
+    <div class="bcc-sidebar-footer">
+      <p class="bcc-sidebar-footer-title">Secretaria Acadêmica</p>
+      <p class="bcc-sidebar-footer-row"><strong>Alto Araguaia:</strong> 08h–11h / 13h30–17h30</p>
+      <p class="bcc-sidebar-footer-row"><strong>Rondonópolis:</strong> 08h–11h / 14h–21h30</p>
+    </div>
+  </aside>
+  <div class="bcc-main-col">
+    <div class="bcc-mobile-topbar">
+      <button type="button" id="bcc-btn-hamburger" class="bcc-hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="bcc-sidebar">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <a href="../" class="bcc-mobile-title">Rede de Egressos</a>
+      <span class="bcc-mobile-campus">UNEMAT BCC</span>
+    </div>
+    <div id="bcc-conteudo-principal" class="bcc-content" tabindex="-1">
+<!-- BCC-PORTAL-SHELL:END -->
+
+<div class="eg-wrap">
+  <div class="eg-card">
+    <span class="eg-badge">RUF 2026 · 77º do Brasil · 2º de Mato Grosso</span>
+    <h1>Rede Oficial de Egressos — Computação UNEMAT</h1>
+    <p class="eg-lead">
+      Você ajudou a construir esse resultado. Atualize seu cadastro em menos de 2 minutos para manter uma ponte ativa com o curso em Alto Araguaia e Rondonópolis:
+    </p>
+
+    <div class="eg-benefits">
+      <div class="eg-benefit"><strong>Vagas &amp; Ponte Reversa</strong>Receba oportunidades ou contrate estagiários e formandos da UNEMAT para sua equipe.</div>
+      <div class="eg-benefit"><strong>Palestras &amp; Bancas</strong>Participe da SECOMP e bancas de TCC com certificação oficial da UNEMAT.</div>
+      <div class="eg-benefit"><strong>P&amp;D e Pós-Graduação</strong>Editais PROFNIT/PROFEDUCATEC e parcerias com PIXEL, LIAC, CRIAR, LESE, LEIA e IRIS.</div>
+      <div class="eg-benefit"><strong>Vitrine Pratas da Casa</strong>Destaque autorizado no <code>@computacao.unemataia</code> e no Telão Digital.</div>
+    </div>
+
+    <div class="eg-selo-banner">
+      <span><strong>Campanha Selo 77º no RUF:</strong> gere seu selo oficial de egresso em segundos!</span>
+      <a class="eg-btn eg-btn-outline" href="../selo77/">Gerar meu Selo 77º</a>
+    </div>
+
+    <form method="post" action="https://ialxnder.fly.dev/egressos">
+      <label for="nome">Nome completo *</label>
+      <input id="nome" name="nome" required placeholder="Seu nome completo" />
+
+      <div class="eg-grid" style="margin-top:14px;">
+        <div>
+          <label for="campus">Câmpus de formação *</label>
+          <select id="campus" name="campus" required>
+            <option value="Alto Araguaia">Alto Araguaia</option>
+            <option value="Rondonópolis">Rondonópolis</option>
+          </select>
+        </div>
+        <div>
+          <label for="ano_conclusao">Ano de conclusão *</label>
+          <select id="ano_conclusao" name="ano_conclusao" required>
+            <option value="" disabled selected>Selecione o ano</option>
+            <option value="2027 (em formação)">2027 (em formação)</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+            <option value="2021">2021</option>
+            <option value="2020">2020</option>
+            <option value="2019">2019</option>
+            <option value="2018">2018</option>
+            <option value="2017">2017</option>
+            <option value="2016">2016</option>
+            <option value="2015">2015</option>
+            <option value="2014">2014</option>
+            <option value="2013">2013</option>
+            <option value="2012">2012</option>
+            <option value="2011">2011</option>
+            <option value="2010">2010</option>
+            <option value="2009">2009</option>
+            <option value="2008">2008</option>
+            <option value="2007">2007</option>
+            <option value="2006">2006</option>
+            <option value="2005">2005</option>
+          </select>
+        </div>
+        <div>
+          <label for="whatsapp">WhatsApp (com DDD) *</label>
+          <input id="whatsapp" name="whatsapp" required placeholder="Ex.: (66) 99999-9999" />
+        </div>
+        <div>
+          <label for="email">E-mail *</label>
+          <input id="email" name="email" type="email" required placeholder="seuemail@exemplo.com" />
+        </div>
+        <div>
+          <label for="cidade_atual">Cidade / Estado atual *</label>
+          <input id="cidade_atual" name="cidade_atual" required placeholder="Ex.: Rondonópolis - MT" />
+        </div>
+        <div>
+          <label for="situacao">Situação profissional / acadêmica *</label>
+          <select id="situacao" name="situacao" required>
+            <option value="atuando_ti">Atuando na área de TI / Computação</option>
+            <option value="atuando_outra_area">Atuando em outra área</option>
+            <option value="pos_graduacao">Cursando pós-graduação (Mestrado/Doutorado/Esp.)</option>
+            <option value="empreendendo">Empreendendo / Sócio(a) de empresa</option>
+            <option value="buscando_oportunidade">Buscando oportunidade / Recolocação</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="empresa_instituicao">Empresa, órgão ou programa de pós-graduação (opcional)</label>
+      <input id="empresa_instituicao" name="empresa_instituicao" placeholder="Ex.: Google, Microsoft, Amazon, Nubank, iFood ou programa de pós" />
+
+      <hr class="eg-divider" />
+      <label style="margin-top:0;">Como prefere interagir com a rede? (marque o que interessar)</label>
+      <label class="eg-check"><input type="checkbox" name="interesses" value="vagas" /><span>Receber vagas de empresas parceiras</span></label>
+      <label class="eg-check"><input type="checkbox" name="interesses" value="contratar" /><span>Contratar ou indicar estagiários/formandos da UNEMAT</span></label>
+      <label class="eg-check"><input type="checkbox" name="interesses" value="palestras_bancas" /><span>Palestras, minicursos e bancas (com certificação oficial)</span></label>
+      <label class="eg-check"><input type="checkbox" name="interesses" value="pos_graduacao" /><span>Editais de Pós-Graduação (PROFNIT / PROFEDUCATEC)</span></label>
+      <label class="eg-check"><input type="checkbox" name="interesses" value="parcerias_labs" /><span>Parcerias Tecnológicas (PIXEL, LIAC, CRIAR, LESE, LEIA e IRIS)</span></label>
+
+      <hr class="eg-divider" />
+      <label class="eg-check">
+        <input type="checkbox" name="consentimento_lgpd" value="1" required />
+        <span><strong>Autorizo (LGPD):</strong> concordo em fornecer estes dados à Coordenação de Ciência da Computação da UNEMAT para recebimento de vagas/convites institucionais e consolidação estatística anônima de empregabilidade do curso.</span>
+      </label>
+      <label class="eg-check">
+        <input type="checkbox" name="aceita_depoimento" value="1" />
+        <span>Tenho interesse em participar eventualmente de palestras, bancas ou depoimentos no <code>@computacao.unemataia</code> (sujeito a nova confirmação).</span>
+      </label>
+
+      <button class="eg-btn" type="submit">Salvar na Rede de Egressos</button>
+      <p class="eg-note">Os dados são enviados com segurança diretamente para o sistema oficial da Coordenação do Curso (<code>ialxnder.fly.dev</code>).</p>
+    </form>
+  </div>
+</div>
+
+<!-- BCC-PORTAL-SHELL:CLOSE-START -->
+    </div>
+  </div>
+</div>
+<a href="https://ialxnder.fly.dev/mural/assistente" class="alx-voice-fab" target="_blank" rel="noopener noreferrer" aria-label="Fale com o ALXnder, assistente de voz do curso">
+  <span aria-hidden="true">🎙️</span>
+  <span>Fale com o ALXnder</span>
+</a>
+<script src="../assets/portal/portal-shell.js" defer></script>
+<!-- BCC-PORTAL-SHELL:CLOSE-END -->
+</body>
+</html>
