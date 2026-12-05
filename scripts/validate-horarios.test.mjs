@@ -55,3 +55,18 @@ test('a sincronização aceita correção de docente sem alterar a disciplina', 
   changed.AIA.phases[0].schedule[0].p = 'Profa. Atualizada';
   assert.deepEqual(validateIdentity(changed, payload), []);
 });
+
+test('a sincronização aceita o endereço direto do Google Agenda no lugar do atalho bit.ly', () => {
+  const changed = structuredClone(payload);
+  changed.AIA.phases[0].link = 'https://calendar.google.com/calendar/embed?src=c_exemplo@group.calendar.google.com&ctz=America/Sao_Paulo';
+  assert.deepEqual(validateIdentity(changed, payload), []);
+  assert.deepEqual(validateHorarios(changed, codes, year), []);
+});
+
+test('o link da agenda precisa ser https e de um domínio esperado', () => {
+  for (const link of ['http://bit.ly/BCC2aFase', 'https://exemplo.invalid/agenda', 'javascript:alert(1)', 'https://usuario:senha@bit.ly/x', '', undefined]) {
+    const changed = structuredClone(payload);
+    changed.AIA.phases[0].link = link;
+    assert.match(validateHorarios(changed, codes, year).join('\n'), /link da agenda/, String(link));
+  }
+});

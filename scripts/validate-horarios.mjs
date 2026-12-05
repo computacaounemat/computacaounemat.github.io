@@ -18,6 +18,20 @@ export function readMapping(html) {
   return { codes: vm.runInNewContext(expression, {}, { timeout: 1000 }), year: Number(year[1]) };
 }
 
+// A agenda de cada fase pode ser o atalho bit.ly ou o endereço direto do Google Agenda
+// (o atalho redireciona para ele). A troca de uma forma pela outra não altera a disciplina.
+const LINK_HOSTS = new Set(['bit.ly', 'calendar.google.com']);
+
+export function validCalendarLink(value) {
+  if (typeof value !== 'string') return false;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && LINK_HOSTS.has(url.hostname) && !url.username && !url.password;
+  } catch {
+    return false;
+  }
+}
+
 function validDate(value, year) {
   if (typeof value !== 'string' || !/^\d{2}\/\d{2}$/.test(value)) return false;
   const [day, month] = value.split('/').map(Number);
@@ -49,6 +63,9 @@ export function validateHorarios(payload, codes, year) {
       if (!map || !Array.isArray(phase.schedule)) {
         errors.push(`${campus} ${label}: fase ou horários semanais sem mapeamento.`);
         continue;
+      }
+      if (!validCalendarLink(phase.link)) {
+        errors.push(`${campus} ${label}: link da agenda ausente, sem https ou fora de bit.ly e calendar.google.com.`);
       }
       const days = phase.schedule.map(slot => slot.d);
       if (new Set(days).size !== days.length) errors.push(`${campus} ${label}: dia duplicado.`);
@@ -97,7 +114,6 @@ export function validateIdentity(payload, baseline) {
       const identity = item => JSON.stringify({
         id: item.id,
         label: item.label,
-        link: item.link,
         schedule: item.schedule?.map(slot => ({ d: slot.d, c: slot.c, n: slot.n })),
         modular: item.modular && { c: item.modular.c, n: item.modular.n, d: item.modular.d },
         extras: item.extras?.map(extra => ({ c: extra.c, n: extra.n }))
