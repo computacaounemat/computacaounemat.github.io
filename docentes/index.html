@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corpo Docente — Ciência da Computação — UNEMAT</title>
+  <meta name="description" content="Docentes do Bacharelado em Ciência da Computação da UNEMAT nos câmpus de Alto Araguaia e Rondonópolis: titulação, linhas de pesquisa e contato. Cada perfil é confirmado pelo próprio docente e aprovado pela Coordenação do Curso.">
+  <link rel="canonical" href="https://computacaounemat.github.io/docentes/">
+  <link rel="icon" type="image/svg+xml" href="../marca/arquivos/logo_bcc_vertical.svg">
+  <style>
+    @font-face {
+      font-family: 'Aller';
+      src: url('../selo77/assets/fonts/Aller_Std_Lt.ttf') format('truetype');
+      font-weight: 300; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Aller';
+      src: url('../selo77/assets/fonts/Aller_Std_Rg.ttf') format('truetype');
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Aller';
+      src: url('../selo77/assets/fonts/Aller_Std_Bd.ttf') format('truetype');
+      font-weight: 700; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Mesmerize';
+      src: url('../assets/fonts/mesmerize/mesmerize-light.ttf') format('truetype');
+      font-weight: 300; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Mesmerize';
+      src: url('../assets/fonts/mesmerize/mesmerize-bold.ttf') format('truetype');
+      font-weight: 700; font-style: normal; font-display: swap;
+    }
+
+    :root {
+      --bg: #0b0d0f;
+      --surface: #121820;
+      --surface-2: #161f29;
+      --border: #253242;
+      --cyan: #009EE0;
+      --green: #8DC63F;
+      --gold: #f59e0b;
+      --purple: #a78bfa;
+      --text: #f8fafc;
+      --text-soft: #cbd5e1;
+      --text-muted: #94a3b8;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top right, rgba(0, 158, 224, 0.08), transparent 45%), var(--bg);
+      color: var(--text);
+      font-family: 'Aller', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--green);
+      color: #000000;
+      font-weight: 700;
+      padding: 12px 16px;
+      z-index: 100;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 12px; top: 12px; border-radius: 8px; }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 18px 64px;
+    }
+
+    .topo {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .topo a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.96rem;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .topo a:hover { text-decoration: underline; }
+    .topo-badge {
+      background: rgba(141, 198, 63, 0.16);
+      color: var(--green);
+      border: 1px solid rgba(141, 198, 63, 0.45);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .hero {
+      padding: 28px 0 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--cyan);
+      color: #000000;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: 'Mesmerize', 'Aller', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.7rem, 4vw, 2.7rem);
+      line-height: 1.15;
+      color: var(--text);
+    }
+    .hero-lead {
+      margin: 0 0 20px;
+      max-width: 840px;
+      color: var(--text-soft);
+      font-size: 1.03rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+    .stat-val {
+      font-family: 'Mesmerize', 'Aller', sans-serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .stat-sub {
+      font-size: 0.86rem;
+      color: var(--text-soft);
+      margin-top: 4px;
+    }
+
+    .filtros-painel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    .filtros-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+    .campo label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+    }
+    .campo select, .campo input {
+      width: 100%;
+      min-height: 44px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+    .filtros-barra-baixo {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .status-contagem {
+      font-size: 0.92rem;
+      color: var(--text-soft);
+      font-weight: 700;
+    }
+    .btn-limpar {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-limpar:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .labs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+    }
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scroll-margin-top: 24px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .lab-card:target {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 2px rgba(0, 158, 224, 0.35);
+    }
+    .lab-card-head {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .lab-logo-box {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+    }
+    .lab-logo-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .lab-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .lab-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(0, 158, 224, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 158, 224, 0.35);
+    }
+    .lab-badge--green {
+      background: rgba(141, 198, 63, 0.14);
+      color: var(--green);
+      border-color: rgba(141, 198, 63, 0.4);
+    }
+    .lab-badge--pending {
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--gold);
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+    .lab-sigla {
+      margin: 0;
+      font-family: 'Mesmerize', 'Aller', sans-serif;
+      font-size: 1.35rem;
+      line-height: 1.15;
+      color: var(--text);
+    }
+    .lab-nome {
+      margin: 4px 0 0;
+      font-size: 0.92rem;
+      color: var(--text-soft);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .lab-resumo {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-soft);
+    }
+    .lab-dl {
+      margin: 0;
+      display: grid;
+      gap: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .lab-dl dt {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--cyan);
+      margin-bottom: 2px;
+    }
+    .lab-dl dd {
+      margin: 0;
+      font-size: 0.91rem;
+      color: var(--text);
+    }
+    .lab-linhas {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+    .lab-linhas li { margin-bottom: 3px; }
+    .lab-actions {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .lab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      background: var(--cyan);
+      color: #000000;
+    }
+    .lab-btn:hover { filter: brightness(1.08); }
+    .lab-btn--sec {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .lab-btn--sec:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    .lab-anchor-link {
+      margin-left: auto;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      text-decoration: none;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 6px;
+    }
+    .lab-anchor-link:hover { color: var(--cyan); }
+
+    .vazio {
+      display: none;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      text-align: center;
+      color: var(--text-soft);
+      margin-top: 16px;
+    }
+
+    .rodape {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .rodape a { color: var(--cyan); text-decoration: none; font-weight: 700; }
+    .rodape a:hover { text-decoration: underline; }
+
+    @media (max-width: 820px) {
+      .filtros-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .labs-grid { grid-template-columns: 1fr; }
+      .lab-card-head { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* Corpo docente */
+    .doc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+    }
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scroll-margin-top: 24px;
+    }
+    .doc-head { display: flex; gap: 14px; align-items: center; }
+    .doc-foto {
+      width: 72px; height: 72px; border-radius: 14px; object-fit: cover; flex: none;
+      border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .doc-nome { margin: 0; font-size: 1.12rem; line-height: 1.25; }
+    .doc-tit { margin: 3px 0 0; color: var(--cyan); font-weight: 700; font-size: 0.92rem; }
+    .doc-campus { display: flex; flex-wrap: wrap; gap: 6px; }
+    .doc-campus span {
+      font-size: 0.78rem; font-weight: 700; color: var(--green);
+      border: 1px solid rgba(141, 198, 63, 0.4); border-radius: 999px; padding: 2px 10px;
+    }
+    .doc-bio {
+      margin: 0; color: var(--text-soft); font-size: 0.93rem;
+      display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .doc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .doc-chips span {
+      background: rgba(0, 158, 224, 0.12); color: #7dd3fc; border-radius: 999px;
+      padding: 3px 10px; font-size: 0.8rem;
+    }
+    .doc-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.9rem; }
+    .doc-links a { color: var(--cyan); font-weight: 700; text-decoration: none; }
+    .doc-links a:hover { text-decoration: underline; }
+    .doc-disc summary { cursor: pointer; color: var(--text-soft); font-size: 0.88rem; font-weight: 700; }
+    .doc-disc ul { margin: 8px 0 0; padding-left: 18px; color: var(--text-muted); font-size: 0.86rem; }
+    .doc-aviso {
+      background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius);
+      padding: 28px; text-align: center; color: var(--text-soft);
+    }
+    @media (max-width: 480px) {
+      .doc-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+<!-- BCC-PORTAL-HEAD:START -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../assets/portal/portal-shell.css">
+<!-- BCC-PORTAL-HEAD:END -->
+</head>
+<body>
+<!-- BCC-PORTAL-SHELL:START -->
+<a class="bcc-skip-link" href="#bcc-conteudo-principal">Pular para o conteúdo principal</a>
+<div id="bcc-sidebar-overlay" class="bcc-sidebar-overlay" aria-hidden="true"></div>
+<div class="bcc-shell">
+  <aside id="bcc-sidebar" class="bcc-sidebar" aria-label="Menu principal do curso">
+    <div class="bcc-sidebar-brand">
+      <button type="button" id="bcc-btn-close-sidebar" class="bcc-close-btn" aria-label="Fechar menu">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <a href="../" class="bcc-brand-link">
+        <img src="../marca/arquivos/logo_bcc_horizontal_fundo_transparente_texto_branco.png" alt="Ciência da Computação — UNEMAT" class="bcc-brand-logo">
+        <span class="bcc-brand-sub">UNEMAT · Alto Araguaia &amp; Rondonópolis</span>
+      </a>
+    </div>
+    <nav class="bcc-nav" aria-label="Navegação do portal">
+      <p class="bcc-nav-group-label">Menu Principal</p>
+      <ul class="bcc-nav-list">
+          <li><a href="../" class="bcc-nav-link"><i class="fa-solid fa-calendar-days bcc-nav-icon" style="color:#8DC63F;" aria-hidden="true"></i><span>Horários 2027/1</span><span class="bcc-nav-badge bcc-nav-badge--green">Atual</span></a></li>
+          <li><a href="../horarios-2026-2/" class="bcc-nav-link"><i class="fa-solid fa-calendar-days bcc-nav-icon" style="color:#009EE0;" aria-hidden="true"></i><span>Horários 2026/2</span></a></li>
+          <li><a href="../guia/" class="bcc-nav-link"><i class="fa-solid fa-book-open bcc-nav-icon" style="color:#34d399;" aria-hidden="true"></i><span>Guia do Estudante</span></a></li>
+          <li><a href="../estagio/" class="bcc-nav-link"><i class="fa-solid fa-briefcase bcc-nav-icon" style="color:#38bdf8;" aria-hidden="true"></i><span>Guia do Estágio</span></a></li>
+          <li><a href="../tcc/" class="bcc-nav-link"><i class="fa-solid fa-graduation-cap bcc-nav-icon" style="color:#fbbf24;" aria-hidden="true"></i><span>Guia do TCC</span></a></li>
+          <li><a href="../marca/" class="bcc-nav-link"><i class="fa-solid fa-palette bcc-nav-icon" style="color:#22d3ee;" aria-hidden="true"></i><span>Marca do Curso</span></a></li>
+          <li><a href="../secomp/" class="bcc-nav-link"><i class="fa-solid fa-microchip bcc-nav-icon" style="color:#c084fc;" aria-hidden="true"></i><span>SECOMP 2026</span></a></li>
+          <li><a href="../eventos/" class="bcc-nav-link"><i class="fa-solid fa-clock-rotate-left bcc-nav-icon" style="color:#8DC63F;" aria-hidden="true"></i><span>Memória de Eventos</span></a></li>
+          <li><a href="../laboratorios/" class="bcc-nav-link"><i class="fa-solid fa-flask bcc-nav-icon" style="color:#22d3ee;" aria-hidden="true"></i><span>Laboratórios e Projetos</span></a></li>
+          <li><a href="../docentes/" class="bcc-nav-link is-active" aria-current="page"><i class="fa-solid fa-chalkboard-user bcc-nav-icon" style="color:#8DC63F;" aria-hidden="true"></i><span>Corpo Docente</span></a></li>
+          <li><a href="../egressos/" class="bcc-nav-link"><i class="fa-solid fa-user-graduate bcc-nav-icon" style="color:#34d399;" aria-hidden="true"></i><span>Rede de Egressos</span></a></li>
+      </ul>
+      <p class="bcc-nav-group-label">Sistemas Online</p>
+      <ul class="bcc-nav-list">
+          <li><a href="https://ialxnder.fly.dev/mural" class="bcc-nav-link" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-tv bcc-nav-icon" style="color:#38bdf8;" aria-hidden="true"></i><span>Mural Digital</span></a></li>
+          <li><a href="https://ialxnder.fly.dev/estagio" class="bcc-nav-link" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-signature bcc-nav-icon" style="color:#38bdf8;" aria-hidden="true"></i><span>Portal de Estágio</span></a></li>
+          <li><a href="https://ialxnder.fly.dev/tcc" class="bcc-nav-link" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-book-bookmark bcc-nav-icon" style="color:#fbbf24;" aria-hidden="true"></i><span>Portal de TCC</span></a></li>
+          <li><a href="https://ialxnder.fly.dev/planos" class="bcc-nav-link" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-clipboard-check bcc-nav-icon" style="color:#34d399;" aria-hidden="true"></i><span>Validador de Planos</span></a></li>
+          <li><a href="https://ialxnder.fly.dev/camisetas" class="bcc-nav-link" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-shirt bcc-nav-icon" style="color:#22d3ee;" aria-hidden="true"></i><span>Camiseta BCC</span><span class="bcc-nav-badge">R$ 35</span></a></li>
+          <li><a href="https://sistema-unemat.vercel.app/" class="bcc-nav-link" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-computer bcc-nav-icon" style="color:#94a3b8;" aria-hidden="true"></i><span>Agenda de Laboratórios</span></a></li>
+          <li><a href="https://ialxnder.fly.dev/mural/assistente" class="bcc-nav-link" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-robot bcc-nav-icon" style="color:#38bdf8;" aria-hidden="true"></i><span>Assistente Virtual</span><span class="bcc-nav-badge bcc-nav-badge--cyan">iALXnder</span></a></li>
+      </ul>
+      <p class="bcc-nav-group-label">Links Externos</p>
+      <ul class="bcc-nav-list">
+          <li><a href="https://sigaa.unemat.br/sigaa/verTelaLogin.do" class="bcc-nav-link" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-building-columns bcc-nav-icon" style="color:#94a3b8;" aria-hidden="true"></i><span>SIGAA UNEMAT</span></a></li>
+          <li><a href="https://unemat.br/" class="bcc-nav-link" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-globe bcc-nav-icon" style="color:#94a3b8;" aria-hidden="true"></i><span>Portal UNEMAT</span></a></li>
+          <li><a href="https://www.instagram.com/computacao.unemataia/" class="bcc-nav-link" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram bcc-nav-icon" style="color:#34d399;" aria-hidden="true"></i><span>Instagram do Curso</span></a></li>
+      </ul>
+    </nav>
+    <div class="bcc-sidebar-footer">
+      <p class="bcc-sidebar-footer-title">Secretaria Acadêmica</p>
+      <p class="bcc-sidebar-footer-row"><strong>Alto Araguaia:</strong> 08h–11h / 13h30–17h30</p>
+      <p class="bcc-sidebar-footer-row"><strong>Rondonópolis:</strong> 08h–11h / 14h–21h30</p>
+    </div>
+  </aside>
+  <div class="bcc-main-col">
+    <div class="bcc-mobile-topbar">
+      <button type="button" id="bcc-btn-hamburger" class="bcc-hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="bcc-sidebar">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <a href="../" class="bcc-mobile-title">Corpo Docente</a>
+      <span class="bcc-mobile-campus">UNEMAT BCC</span>
+    </div>
+    <div id="bcc-conteudo-principal" class="bcc-content" tabindex="-1">
+<!-- BCC-PORTAL-SHELL:END -->
+
+  <main class="wrap">
+    <div class="topo">
+      <a href="../"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar ao Portal do Curso</a>
+      <span class="topo-badge">Ensino · Pesquisa · Extensão</span>
+    </div>
+
+    <section class="hero" aria-labelledby="docentes-titulo">
+      <span class="hero-tag">Bacharelado em Ciência da Computação · UNEMAT</span>
+      <h1 id="docentes-titulo">Corpo Docente</h1>
+      <p class="hero-lead">
+        Docentes do Bacharelado em Ciência da Computação nos câmpus de Alto Araguaia e Rondonópolis.
+        Cada perfil é confirmado pelo próprio docente e aprovado pela Coordenação do Curso antes de aparecer aqui.
+      </p>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Perfis publicados</div>
+          <div class="stat-val" id="stat-total">—</div>
+          <div class="stat-sub">Os perfis entram à medida que cada docente confirma os seus dados</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Abrangência</div>
+          <div class="stat-val">2 Câmpus</div>
+          <div class="stat-sub">Alto Araguaia e Rondonópolis</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="filtros-painel" aria-label="Filtros do corpo docente">
+      <div class="filtros-grid">
+        <div class="campo">
+          <label for="f-campus">Câmpus</label>
+          <select id="f-campus">
+            <option value="all">Todos os câmpus</option>
+            <option value="Alto Araguaia">Alto Araguaia</option>
+            <option value="Rondonópolis">Rondonópolis</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="f-busca">Buscar por nome, titulação ou área</label>
+          <input id="f-busca" type="search" placeholder="Ex.: redes, inteligência artificial, doutorado...">
+        </div>
+      </div>
+      <div class="filtros-barra-baixo">
+        <div class="status-contagem" id="docentes-status" aria-live="polite">Carregando o corpo docente…</div>
+        <button type="button" class="btn-limpar" id="btn-limpar">Limpar filtros</button>
+      </div>
+    </section>
+
+    <section aria-label="Lista do corpo docente">
+      <div class="doc-grid" id="doc-grid"></div>
+      <div class="doc-aviso" id="doc-aviso" hidden></div>
+    </section>
+
+    <footer class="rodape">
+      <span>Fonte estruturada: <a href="../data/docentes.json">data/docentes.json</a></span>
+      <span>Bacharelado em Ciência da Computação · UNEMAT · Universidade Pública e Gratuita</span>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const fCampus = document.getElementById('f-campus');
+      const fBusca = document.getElementById('f-busca');
+      const btnLimpar = document.getElementById('btn-limpar');
+      const statusEl = document.getElementById('docentes-status');
+      const avisoEl = document.getElementById('doc-aviso');
+      const gridEl = document.getElementById('doc-grid');
+      const totalEl = document.getElementById('stat-total');
+      if (!fCampus || !fBusca || !gridEl) return;
+
+      let cards = [];
+
+      function normalizeText(str) {
+        return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = text;
+        return node;
+      }
+
+      function seguro(url, prefixos) {
+        return typeof url === 'string' && prefixos.some((p) => url.startsWith(p));
+      }
+
+      function montarCard(d) {
+        const card = el('article', 'doc-card');
+        card.id = d.slug;
+        const head = el('div', 'doc-head');
+        if (seguro(d.foto, ['https://arquivos-sigaa.unemat.br/'])) {
+          const img = el('img', 'doc-foto');
+          img.src = d.foto;
+          img.alt = '';
+          img.loading = 'lazy';
+          img.referrerPolicy = 'no-referrer';
+          img.addEventListener('error', () => img.remove());
+          head.appendChild(img);
+        }
+        const titulos = el('div');
+        titulos.appendChild(el('h2', 'doc-nome', d.nome));
+        if (d.titulacao && d.titulacao.rotulo) titulos.appendChild(el('p', 'doc-tit', d.titulacao.rotulo));
+        head.appendChild(titulos);
+        card.appendChild(head);
+
+        const campus = el('div', 'doc-campus');
+        (d.campus || []).forEach((c) => campus.appendChild(el('span', '', c)));
+        card.appendChild(campus);
+
+        if (d.apresentacao) card.appendChild(el('p', 'doc-bio', d.apresentacao));
+
+        if ((d.linhas_de_pesquisa || []).length) {
+          const chips = el('div', 'doc-chips');
+          d.linhas_de_pesquisa.forEach((l) => chips.appendChild(el('span', '', l)));
+          card.appendChild(chips);
+        }
+
+        const links = el('div', 'doc-links');
+        if (seguro(d.lattes, ['https://lattes.cnpq.br/', 'http://lattes.cnpq.br/', 'https://buscatextual.cnpq.br/'])) {
+          const a = el('a', '', 'Currículo Lattes');
+          a.href = d.lattes;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          links.appendChild(a);
+        }
+        if (typeof d.email === 'string' && /^[^@\s]+@unemat\.br$/i.test(d.email)) {
+          const a = el('a', '', d.email);
+          a.href = 'mailto:' + d.email;
+          links.appendChild(a);
+        }
+        if (links.children.length) card.appendChild(links);
+
+        if (d.disciplinas && (d.disciplinas.itens || []).length) {
+          const det = el('details', 'doc-disc');
+          det.appendChild(el('summary', '', 'Disciplinas do curso em ' + d.disciplinas.semestre));
+          const ul = el('ul');
+          d.disciplinas.itens.forEach((i) => ul.appendChild(el('li', '', i.codigo + ' — ' + i.nome)));
+          det.appendChild(ul);
+          card.appendChild(det);
+        }
+
+        card.dataset.campi = (d.campus || []).join('|');
+        card.dataset.search = normalizeText([
+          d.nome,
+          d.titulacao && d.titulacao.rotulo,
+          d.apresentacao,
+          (d.linhas_de_pesquisa || []).join(' '),
+        ].join(' '));
+        return card;
+      }
+
+      function applyFilters() {
+        const campus = fCampus.value;
+        const q = normalizeText(fBusca.value.trim());
+        let visible = 0;
+        cards.forEach((card) => {
+          const okCampus = campus === 'all' || (card.dataset.campi || '').split('|').includes(campus);
+          const okQuery = !q || card.dataset.search.includes(q);
+          const show = okCampus && okQuery;
+          card.style.display = show ? '' : 'none';
+          if (show) visible += 1;
+        });
+        if (!cards.length) return;
+        statusEl.textContent = 'Exibindo ' + visible + ' de ' + cards.length + ' docentes';
+        avisoEl.hidden = visible !== 0;
+        if (visible === 0) avisoEl.textContent = 'Nenhum docente encontrado para os filtros selecionados.';
+      }
+
+      fCampus.addEventListener('change', applyFilters);
+      fBusca.addEventListener('input', applyFilters);
+      btnLimpar.addEventListener('click', () => {
+        fCampus.value = 'all';
+        fBusca.value = '';
+        applyFilters();
+      });
+
+      fetch('../data/docentes.json', { cache: 'no-cache' })
+        .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then((dados) => {
+          const lista = Array.isArray(dados.docentes) ? dados.docentes : [];
+          totalEl.textContent = String(lista.length);
+          cards = lista.map(montarCard);
+          cards.forEach((c) => gridEl.appendChild(c));
+          if (!lista.length) {
+            statusEl.textContent = 'Nenhum perfil publicado ainda';
+            avisoEl.hidden = false;
+            avisoEl.textContent = 'Os perfis do corpo docente são publicados à medida que cada docente confirma os seus dados e a Coordenação os aprova. Volte em breve.';
+            return;
+          }
+          applyFilters();
+        })
+        .catch(() => {
+          totalEl.textContent = '—';
+          statusEl.textContent = 'Não foi possível carregar o corpo docente agora';
+          avisoEl.hidden = false;
+          avisoEl.textContent = 'Não foi possível carregar a lista agora. Tente novamente mais tarde.';
+        });
+    })();
+  </script>
+
+<!-- BCC-PORTAL-SHELL:CLOSE-START -->
+    </div>
+  </div>
+</div>
+<script src="../assets/portal/portal-shell.js" defer></script>
+<script src="../assets/portal/alx-voice-widget.js" defer></script>
+<!-- BCC-PORTAL-SHELL:CLOSE-END -->
+</body>
+</html>

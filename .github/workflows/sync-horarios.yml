@@ -20,8 +20,10 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Verificar contrato de horários do site
-        run: node --test scripts/validate-horarios.test.mjs
+      - name: Verificar contratos de horários e corpo docente do site
+        run: |
+          node --test scripts/validate-horarios.test.mjs
+          node --test scripts/validate-docentes.test.mjs
 
       - name: Buscar e validar horários do iALXnder (preservando último snapshot válido em caso de falha)
         run: |
@@ -43,15 +45,26 @@ jobs:
             rm -f /tmp/mural.json
           fi
 
+      - name: Buscar e validar o corpo docente publicado (preservando último snapshot válido em caso de falha)
+        run: |
+          if curl -fsSL --max-time 25 "https://ialxnder.fly.dev/v1/docentes/publico" -o /tmp/docentes.json \
+            && node scripts/validate-docentes.mjs /tmp/docentes.json; then
+            mv /tmp/docentes.json data/docentes.json
+          else
+            echo "::warning::Falha ao atualizar data/docentes.json; preservando último snapshot válido."
+            rm -f /tmp/docentes.json
+          fi
+
       - name: Validar snapshots finais no repositório
         run: |
           node scripts/validate-horarios.mjs data/horarios.json
           node scripts/validate-mural.mjs data/mural.json
+          node scripts/validate-docentes.mjs data/docentes.json
 
       - name: Detectar mudanças
         id: diff
         run: |
-          if git diff --quiet -- data/horarios.json data/mural.json && [ -z "$(git ls-files --others --exclude-standard -- data/horarios.json data/mural.json)" ]; then
+          if git diff --quiet -- data/horarios.json data/mural.json data/docentes.json && [ -z "$(git ls-files --others --exclude-standard -- data/horarios.json data/mural.json data/docentes.json)" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -62,6 +75,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/horarios.json data/mural.json
-          git commit -m "chore: sincronizar snapshots de horários e mural com iALXnder"
+          git add data/horarios.json data/mural.json data/docentes.json
+          git commit -m "chore: sincronizar snapshots de horários, mural e corpo docente com iALXnder"
           git push origin HEAD:main

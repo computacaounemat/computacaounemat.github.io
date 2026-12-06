@@ -7,6 +7,10 @@ on:
       - "index.html"
       - "horarios-2026-2/index.html"
       - "data/horarios.json"
+      - "data/docentes.json"
+      - "docentes/index.html"
+      - "scripts/validate-docentes.mjs"
+      - "scripts/validate-docentes.test.mjs"
       - "scripts/validate-horarios.mjs"
       - "scripts/validate-horarios.test.mjs"
       - ".github/workflows/check-site.yml"
@@ -16,6 +20,10 @@ on:
       - "index.html"
       - "horarios-2026-2/index.html"
       - "data/horarios.json"
+      - "data/docentes.json"
+      - "docentes/index.html"
+      - "scripts/validate-docentes.mjs"
+      - "scripts/validate-docentes.test.mjs"
       - "scripts/validate-horarios.mjs"
       - "scripts/validate-horarios.test.mjs"
       - ".github/workflows/check-site.yml"
@@ -36,3 +44,5 @@ jobs:
         run: |
           node --test scripts/validate-horarios.test.mjs
           node scripts/validate-horarios.mjs
+          node --test scripts/validate-docentes.test.mjs
+          node scripts/validate-docentes.mjs
