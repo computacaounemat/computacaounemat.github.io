@@ -126,7 +126,7 @@ def render_open(spec: PageSpec) -> str:
 
     online_systems_links = [
         nav_link(
-            "https://ialxnder.fly.dev/mural",
+            "https://ialxnder.fly.dev/mural/telao",
             "fa-solid fa-tv",
             "#38bdf8",
             "Mural Digital",
