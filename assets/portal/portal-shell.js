@@ -95,6 +95,44 @@
       a.setAttribute('rel', tokens.join(' '));
     });
 
+    // Rastreamento de cliques estratégicos no Google Analytics 4 (GA4)
+    document.addEventListener('click', function (ev) {
+      if (typeof window.gtag !== 'function') return;
+      var anchor = ev.target && typeof ev.target.closest === 'function' ? ev.target.closest('a[href]') : null;
+      if (!anchor) return;
+
+      var href = (anchor.getAttribute('href') || '').trim();
+      if (!href || href.charAt(0) === '#') return;
+
+      var cleanPath = href.split(/[?#]/)[0].toLowerCase();
+      var lowerHref = href.toLowerCase();
+      var categoria = '';
+
+      if (/\.(pdf|docx?|xlsx?|csv|zip)$/.test(cleanPath)) {
+        categoria = 'download_documento';
+      } else if (lowerHref.indexOf('sigaa.unemat.br') !== -1) {
+        categoria = 'sigaa';
+      } else if (lowerHref.indexOf('ialxnder.fly.dev') !== -1) {
+        categoria = 'mural_ou_bcc_digital';
+      } else if (lowerHref.indexOf('instagram.com') !== -1) {
+        categoria = 'instagram';
+      } else if (lowerHref.indexOf('wa.me/') !== -1 || lowerHref.indexOf('whatsapp.com') !== -1) {
+        categoria = 'whatsapp';
+      } else if (lowerHref.indexOf('unemat.br') !== -1) {
+        categoria = 'unemat_institucional';
+      }
+
+      if (!categoria) return;
+
+      var rotulo = (anchor.textContent || anchor.getAttribute('aria-label') || href).replace(/\s+/g, ' ').trim().slice(0, 100);
+      window.gtag('event', 'clique_estrategico', {
+        categoria: categoria,
+        rotulo: rotulo,
+        destino: href,
+        pagina: window.location.pathname || '/'
+      });
+    });
+
     // Vinheta na primeira visita do navegador (apenas desktop na home, após load, minimizando para o logo)
     var path = window.location.pathname || '/';
     var isHome = path === '/' || path === '/index.html' || /\/computacaounemat\.github\.io\/(index\.html)?$/.test(path);

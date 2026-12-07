@@ -57,6 +57,14 @@ def render_head(prefix: str) -> str:
     return "\n".join(
         [
             HEAD_START,
+            '<!-- Google tag (gtag.js) -->',
+            '<script async src="https://www.googletagmanager.com/gtag/js?id=G-YKYPX7JBTP"></script>',
+            '<script>',
+            '  window.dataLayer = window.dataLayer || [];',
+            '  function gtag(){dataLayer.push(arguments);}',
+            "  gtag('js', new Date());",
+            "  gtag('config', 'G-YKYPX7JBTP');",
+            '</script>',
             '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">',
             f'<link rel="stylesheet" href="{prefix}assets/portal/portal-shell.css">',
             HEAD_END,

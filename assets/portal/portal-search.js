@@ -145,6 +145,19 @@
   closeBtn.addEventListener('click', closeSearch);
   backdrop.addEventListener('click', function (ev) { if (ev.target === backdrop) closeSearch(); });
   input.addEventListener('input', function () { renderItems(input.value); });
+  list.addEventListener('click', function (ev) {
+    if (typeof window.gtag !== 'function') return;
+    var item = ev.target && typeof ev.target.closest === 'function' ? ev.target.closest('a.bcc-search-item') : null;
+    if (!item) return;
+    var termo = (input.value || '').trim().slice(0, 80);
+    var destino = (item.getAttribute('href') || '').trim();
+    var semResultado = (item.textContent || '').indexOf('Nenhum atalho exato') !== -1;
+    window.gtag('event', 'busca_portal', {
+      termo_busca: termo || '(vazio)',
+      destino: destino,
+      sem_resultado: semResultado
+    });
+  });
   document.addEventListener('keydown', function (ev) {
     if ((ev.metaKey || ev.ctrlKey) && (ev.key === 'k' || ev.key === 'K')) {
       ev.preventDefault();
