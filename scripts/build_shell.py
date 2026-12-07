@@ -33,7 +33,7 @@ class PageSpec:
 
 
 PAGES: list[PageSpec] = [
-    PageSpec("index.html", "horarios-2027-1", "./", "Horários 2027/1"),
+    PageSpec("horarios-2027-1/index.html", "horarios-2027-1", "../", "Horários 2027/1"),
     PageSpec("horarios-2026-2/index.html", "horarios-2026-2", "../", "Horários 2026/2"),
     PageSpec("guia/index.html", "guia", "../", "Guia do Estudante"),
     PageSpec("estagio/index.html", "estagio", "../", "Guia do Estágio"),
@@ -93,6 +93,13 @@ def render_open(spec: PageSpec) -> str:
     internal_links = [
         nav_link(
             f"{p}",
+            "fa-solid fa-house",
+            "#009EE0",
+            "Início",
+            active=(a == "inicio"),
+        ),
+        nav_link(
+            f"{p}horarios-2027-1/",
             "fa-solid fa-calendar-days",
             "#8DC63F",
             "Horários 2027/1",

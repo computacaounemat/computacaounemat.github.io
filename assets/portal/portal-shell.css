@@ -444,3 +444,90 @@ html, body {
     display: none !important;
   }
 }
+
+/* Vinheta de primeira visita do portal (minimiza para o logo da barra lateral) */
+.bcc-brand-logo {
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+.bcc-brand-logo.bcc-pulse,
+.bcc-mobile-title.bcc-pulse {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.55));
+}
+.bcc-portal-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.bcc-portal-intro[hidden] {
+  display: none;
+}
+.bcc-portal-intro-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 8, 15, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: opacity 0.65s ease;
+}
+.bcc-portal-intro.bcc-morphing .bcc-portal-intro-backdrop {
+  opacity: 0;
+  pointer-events: none;
+}
+.bcc-portal-intro-frame {
+  position: relative;
+  z-index: 2;
+  width: min(360px, 82vw, calc(84vh * 9 / 16));
+  aspect-ratio: 9 / 16;
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 36px 100px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  transform-origin: center center;
+  will-change: transform, opacity, border-radius;
+}
+.bcc-portal-intro.bcc-morphing .bcc-portal-intro-frame {
+  transition: transform 0.82s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease, border-radius 0.82s ease;
+}
+.bcc-portal-intro-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background: #000;
+}
+.bcc-portal-stage-ctrls {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 4;
+  display: flex;
+  gap: 8px;
+  transition: opacity 0.25s ease;
+}
+.bcc-portal-intro.bcc-morphing .bcc-portal-stage-ctrls {
+  opacity: 0;
+  pointer-events: none;
+}
+.bcc-portal-video-ctrl {
+  background: rgba(5, 8, 15, 0.78);
+  color: #fff;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.bcc-portal-video-ctrl:hover {
+  background: #fff;
+  color: #0f172a;
+  border-color: #fff;
+}
