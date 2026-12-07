@@ -1,0 +1,546 @@
+{
+  "versao_ppc": "PPC 2024 Corrigido (V 13-08-24)",
+  "atos_aprovacao": [
+    "Resolução nº 058/2023-CONEPE (Alto Araguaia)",
+    "Resolução nº 061/2023-CONEPE (Rondonópolis)"
+  ],
+  "resumo_ch": {
+    "total_curso": 3366,
+    "estagio_ppc": 120,
+    "tcc_ppc": 120,
+    "extensao_curricular": 306,
+    "eletivas_livres": 180,
+    "nota_estagio_tcc": "Na matriz 2024 corrigida (AIA e ROO), Estágio I+II = 120h e TCC I+II = 120h integram as 3.366h totais; na grade operacional de oferta semestral há componentes de contraturno dedicados."
+  },
+  "alternancia_semestral": {
+    "semestres_ponto_1": "Alto Araguaia oferta Fases Ímpares (1ª, 3ª, 5ª, 7ª); Rondonópolis oferta Fases Pares (2ª, 4ª, 6ª, 8ª).",
+    "semestres_ponto_2": "Alto Araguaia oferta Fases Pares (2ª, 4ª, 6ª, 8ª); Rondonópolis oferta Fases Ímpares (1ª, 3ª, 5ª, 7ª)."
+  },
+  "componentes": [
+    {
+      "codigo": "FALECT-CC-006",
+      "nome": "Introdução à Computação",
+      "fase": 1,
+      "regime": "Impar",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-003",
+      "nome": "Fundamentos da Matemática Elementar",
+      "fase": 1,
+      "regime": "Impar",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-002",
+      "nome": "Produção de Texto e Leitura",
+      "fase": 1,
+      "regime": "Impar",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-004",
+      "nome": "Matemática Discreta",
+      "fase": 1,
+      "regime": "Impar",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-001",
+      "nome": "Inglês Instrumental",
+      "fase": 1,
+      "regime": "Impar",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-005",
+      "nome": "Algoritmos e Laboratório de Programação I",
+      "fase": 1,
+      "regime": "Impar",
+      "ch": 60,
+      "modular": true,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-018",
+      "nome": "Introdução a Redes de Computadores",
+      "fase": 3,
+      "regime": "Impar",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-013",
+      "nome": "Álgebra Linear",
+      "fase": 3,
+      "regime": "Impar",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-015",
+      "nome": "Teoria dos Grafos",
+      "fase": 3,
+      "regime": "Impar",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-016",
+      "nome": "Estrutura de Dados I",
+      "fase": 3,
+      "regime": "Impar",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-014",
+      "nome": "Cálculo II",
+      "fase": 3,
+      "regime": "Impar",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-017",
+      "nome": "Fundamentos da Eletrônica",
+      "fase": 3,
+      "regime": "Impar",
+      "ch": 60,
+      "modular": true,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-025",
+      "nome": "Probabilidade e Estatística",
+      "fase": 5,
+      "regime": "Impar",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-026",
+      "nome": "Governança em Tecnologia da Informação",
+      "fase": 5,
+      "regime": "Impar",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-029",
+      "nome": "Sistemas Digitais",
+      "fase": 5,
+      "regime": "Impar",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-028",
+      "nome": "Linguagens Formais e Autômatos",
+      "fase": 5,
+      "regime": "Impar",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-027",
+      "nome": "Laboratório de Programação Orientado a Objetos",
+      "fase": 5,
+      "regime": "Impar",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": true,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-030",
+      "nome": "Laboratório de Banco de Dados",
+      "fase": 5,
+      "regime": "Impar",
+      "ch": 60,
+      "modular": true,
+      "is_laboratorio": true,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-040",
+      "nome": "Desenvolvimento de Software para Dispositivos Móveis",
+      "fase": 7,
+      "regime": "Impar",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": true,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-038",
+      "nome": "Computação Gráfica",
+      "fase": 7,
+      "regime": "Impar",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-037",
+      "nome": "Compiladores",
+      "fase": 7,
+      "regime": "Impar",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-041",
+      "nome": "Qualidade e Teste de Software",
+      "fase": 7,
+      "regime": "Impar",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-039",
+      "nome": "Interação Homem Computador",
+      "fase": 7,
+      "regime": "Impar",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-012",
+      "nome": "Arquitetura e Organização de Computadores",
+      "fase": 2,
+      "regime": "Par",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-010",
+      "nome": "Geometria Analítica",
+      "fase": 2,
+      "regime": "Par",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-008",
+      "nome": "Propriedade Intelectual, Proteção de Dados e Direitos",
+      "fase": 2,
+      "regime": "Par",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-009",
+      "nome": "Cálculo I",
+      "fase": 2,
+      "regime": "Par",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-007",
+      "nome": "Teoria e Métodos de Pesquisa",
+      "fase": 2,
+      "regime": "Par",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-011",
+      "nome": "Algoritmos e Laboratório de Programação II",
+      "fase": 2,
+      "regime": "Par",
+      "ch": 60,
+      "modular": true,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-023",
+      "nome": "Introdução a Banco de Dados",
+      "fase": 4,
+      "regime": "Par",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-021",
+      "nome": "Engenharia de Software I",
+      "fase": 4,
+      "regime": "Par",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-019",
+      "nome": "Cálculo Numérico",
+      "fase": 4,
+      "regime": "Par",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "AIA105DELE19-M",
+      "nome": "Computação Forense",
+      "fase": 4,
+      "regime": "Par",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Alto Araguaia",
+      "observacoes": "Disciplina Eletiva"
+    },
+    {
+      "codigo": "FALECT-CC-020",
+      "nome": "Física I",
+      "fase": 4,
+      "regime": "Par",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-024",
+      "nome": "Laboratório de Redes de Computadores",
+      "fase": 4,
+      "regime": "Par",
+      "ch": 60,
+      "modular": true,
+      "is_laboratorio": true,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-032",
+      "nome": "Sistemas Multimídia",
+      "fase": 6,
+      "regime": "Par",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-033",
+      "nome": "Sistemas Operacionais",
+      "fase": 6,
+      "regime": "Par",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-034",
+      "nome": "Sistemas Embarcados",
+      "fase": 6,
+      "regime": "Par",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-031",
+      "nome": "Desenvolvimento de Sistemas Web",
+      "fase": 6,
+      "regime": "Par",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-035",
+      "nome": "Processamento de Alto Desempenho",
+      "fase": 6,
+      "regime": "Par",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-047",
+      "nome": "Realidade Virtual e Aumentada",
+      "fase": 8,
+      "regime": "Par",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-044",
+      "nome": "Inteligência Artificial",
+      "fase": 8,
+      "regime": "Par",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-045",
+      "nome": "Sistemas Distribuídos",
+      "fase": 8,
+      "regime": "Par",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "FALECT-CC-046",
+      "nome": "Processamento de Imagem",
+      "fase": 8,
+      "regime": "Par",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Ambos",
+      "observacoes": ""
+    },
+    {
+      "codigo": "ROO50DELE06",
+      "nome": "Computação Forense (Eletiva Rondonópolis)",
+      "fase": 8,
+      "regime": "Par",
+      "ch": 60,
+      "modular": false,
+      "is_laboratorio": false,
+      "campus": "Rondonópolis",
+      "observacoes": "Disciplina Eletiva Rondonópolis"
+    }
+  ],
+  "contraturno": [
+    {
+      "codigo": "FALECT-CC-043",
+      "nome": "TCC I — Trabalho de Conclusão de Curso I",
+      "fase": "Contraturno",
+      "ch": 60,
+      "observacoes": "Atendimento em Contraturno"
+    },
+    {
+      "codigo": "FALECT-CC-048",
+      "nome": "TCC II — Trabalho de Conclusão de Curso II",
+      "fase": "Contraturno",
+      "ch": 60,
+      "observacoes": "Atendimento em Contraturno"
+    },
+    {
+      "codigo": "FALECT-CC-036",
+      "nome": "ESS I — Estágio Supervisionado I",
+      "fase": "Contraturno",
+      "ch": 120,
+      "observacoes": "Atendimento em Contraturno"
+    },
+    {
+      "codigo": "FALECT-CC-042",
+      "nome": "ESS II — Estágio Supervisionado II",
+      "fase": "Contraturno",
+      "ch": 180,
+      "observacoes": "Atendimento em Contraturno"
+    }
+  ]
+}

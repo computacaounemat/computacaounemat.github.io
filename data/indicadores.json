@@ -1,0 +1,76 @@
+{
+  "atualizado_em": "2026-12-07",
+  "curso": "Bacharelado em Ciência da Computação — UNEMAT (Alto Araguaia e Rondonópolis)",
+  "ruf": {
+    "fonte": "Ranking Universitário Folha (RUF 2026)",
+    "abrangencia": "Desempenho institucional dos 6 câmpus da UNEMAT em Computação (Alto Araguaia, Rondonópolis, Barra do Bugres, Cáceres, Colíder e Sinop).",
+    "posicao_brasil_2026": 77,
+    "total_ies_avaliadas": 592,
+    "posicao_mt_2026": 2,
+    "posicao_sul_mt_2026": 1,
+    "serie_historica": [
+      {
+        "ano": 2023,
+        "posicao_brasil": 176
+      },
+      {
+        "ano": 2024,
+        "posicao_brasil": 120
+      },
+      {
+        "ano": 2025,
+        "posicao_brasil": 105
+      },
+      {
+        "ano": 2026,
+        "posicao_brasil": 77
+      }
+    ]
+  },
+  "guia_da_faculdade": {
+    "fonte": "Guia da Faculdade (Estadão / Quero Educação) — notas abertas recebidas em 29/10/2026",
+    "campus_referencia": "Câmpus Universitário de Alto Araguaia",
+    "edicoes": [
+      {
+        "ano": 2024,
+        "estrelas": 3,
+        "media_ano": 3.335,
+        "media_final": 3.2737
+      },
+      {
+        "ano": 2025,
+        "estrelas": 4,
+        "media_ano": 4.0,
+        "media_final": 3.5948
+      },
+      {
+        "ano": 2026,
+        "estrelas": 3,
+        "media_ano": 3.335,
+        "media_final": 3.4114
+      }
+    ],
+    "dimensoes_avaliadas": [
+      "Corpo Docente",
+      "Projeto Didático Pedagógico",
+      "Infraestrutura"
+    ]
+  },
+  "extensao_e_eventos": {
+    "evento_destaque": "VII SECOMP UNEMAT (06 a 11/06/2026, Rondonópolis)",
+    "chancela": "Sociedade Brasileira de Computação (SBC)",
+    "inscritos_oficiais": 425,
+    "participantes_totais": 1100,
+    "escolas_publicas": 340,
+    "visitantes_externos": 200,
+    "inclusao_kobra": 120,
+    "campus_unemat_presentes": 6,
+    "laboratorios_ativos": 6
+  },
+  "inep_emec": {
+    "status": "Em atualização com boletins oficiais do INEP/e-MEC",
+    "enade": "Não divulgado na base estática — consultar portal e-MEC ou boletim oficial da Coordenação",
+    "cpc": "Não divulgado na base estática — consultar portal e-MEC ou boletim oficial da Coordenação",
+    "igc": "Não divulgado na base estática — consultar portal e-MEC ou boletim oficial da Coordenação"
+  }
+}

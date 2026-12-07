@@ -20,10 +20,11 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Verificar contratos de horários e corpo docente do site
+      - name: Verificar contratos do site
         run: |
           node --test scripts/validate-horarios.test.mjs
           node --test scripts/validate-docentes.test.mjs
+          node --test scripts/validate-vitrines.test.mjs
 
       - name: Buscar e validar horários do iALXnder (preservando último snapshot válido em caso de falha)
         run: |
@@ -55,16 +56,43 @@ jobs:
             rm -f /tmp/docentes.json
           fi
 
+      - name: Buscar e validar colegiado, parcerias e defesas de TCC (preservando último snapshot válido em caso de falha)
+        run: |
+          if curl -fsSL --max-time 25 "https://ialxnder.fly.dev/v1/colegiado/publico" -o /tmp/colegiado.json \
+            && node scripts/validate-colegiado.mjs /tmp/colegiado.json; then
+            mv /tmp/colegiado.json data/colegiado.json
+          else
+            echo "::warning::Falha ao atualizar data/colegiado.json; preservando último snapshot válido."
+            rm -f /tmp/colegiado.json
+          fi
+          if curl -fsSL --max-time 25 "https://ialxnder.fly.dev/v1/parcerias/publico" -o /tmp/parcerias.json \
+            && node scripts/validate-parcerias.mjs /tmp/parcerias.json; then
+            mv /tmp/parcerias.json data/parcerias.json
+          else
+            echo "::warning::Falha ao atualizar data/parcerias.json; preservando último snapshot válido."
+            rm -f /tmp/parcerias.json
+          fi
+          if curl -fsSL --max-time 25 "https://ialxnder.fly.dev/v1/tcc/defesas/publico" -o /tmp/defesas-tcc.json \
+            && node scripts/validate-defesas.mjs /tmp/defesas-tcc.json; then
+            mv /tmp/defesas-tcc.json data/defesas-tcc.json
+          else
+            echo "::warning::Falha ao atualizar data/defesas-tcc.json; preservando último snapshot válido."
+            rm -f /tmp/defesas-tcc.json
+          fi
+
       - name: Validar snapshots finais no repositório
         run: |
           node scripts/validate-horarios.mjs data/horarios.json
           node scripts/validate-mural.mjs data/mural.json
           node scripts/validate-docentes.mjs data/docentes.json
+          node scripts/validate-colegiado.mjs data/colegiado.json
+          node scripts/validate-parcerias.mjs data/parcerias.json
+          node scripts/validate-defesas.mjs data/defesas-tcc.json
 
       - name: Detectar mudanças
         id: diff
         run: |
-          if git diff --quiet -- data/horarios.json data/mural.json data/docentes.json && [ -z "$(git ls-files --others --exclude-standard -- data/horarios.json data/mural.json data/docentes.json)" ]; then
+          if git diff --quiet -- data/horarios.json data/mural.json data/docentes.json data/colegiado.json data/parcerias.json data/defesas-tcc.json && [ -z "$(git ls-files --others --exclude-standard -- data/horarios.json data/mural.json data/docentes.json data/colegiado.json data/parcerias.json data/defesas-tcc.json)" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -75,6 +103,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/horarios.json data/mural.json data/docentes.json
-          git commit -m "chore: sincronizar snapshots de horários, mural e corpo docente com iALXnder"
+          git add data/horarios.json data/mural.json data/docentes.json data/colegiado.json data/parcerias.json data/defesas-tcc.json
+          git commit -m "chore: sincronizar snapshots públicos com BCC Digital"
           git push origin HEAD:main

@@ -8,11 +8,17 @@ on:
       - "horarios-2026-2/index.html"
       - "data/horarios.json"
       - "data/docentes.json"
+      - "data/colegiado.json"
+      - "data/parcerias.json"
+      - "data/defesas-tcc.json"
+      - "data/indicadores.json"
+      - "data/matriz-ppc-2024.json"
       - "docentes/index.html"
-      - "scripts/validate-docentes.mjs"
-      - "scripts/validate-docentes.test.mjs"
-      - "scripts/validate-horarios.mjs"
-      - "scripts/validate-horarios.test.mjs"
+      - "curso/index.html"
+      - "qualidade/index.html"
+      - "parcerias/index.html"
+      - "normas/index.html"
+      - "scripts/**"
       - ".github/workflows/check-site.yml"
       - ".github/workflows/sync-horarios.yml"
   pull_request:
@@ -21,11 +27,17 @@ on:
       - "horarios-2026-2/index.html"
       - "data/horarios.json"
       - "data/docentes.json"
+      - "data/colegiado.json"
+      - "data/parcerias.json"
+      - "data/defesas-tcc.json"
+      - "data/indicadores.json"
+      - "data/matriz-ppc-2024.json"
       - "docentes/index.html"
-      - "scripts/validate-docentes.mjs"
-      - "scripts/validate-docentes.test.mjs"
-      - "scripts/validate-horarios.mjs"
-      - "scripts/validate-horarios.test.mjs"
+      - "curso/index.html"
+      - "qualidade/index.html"
+      - "parcerias/index.html"
+      - "normas/index.html"
+      - "scripts/**"
       - ".github/workflows/check-site.yml"
       - ".github/workflows/sync-horarios.yml"
 
@@ -42,7 +54,12 @@ jobs:
           node-version: "22"
       - name: Testar página e dados
         run: |
-          node --test scripts/validate-horarios.test.mjs
+          node --check assets/portal/portal-search.js
+          node --check assets/portal/alx-voice-widget.js
+          node --test scripts/validate-horarios.test.mjs scripts/validate-docentes.test.mjs scripts/validate-vitrines.test.mjs
           node scripts/validate-horarios.mjs
-          node --test scripts/validate-docentes.test.mjs
           node scripts/validate-docentes.mjs
+          node scripts/validate-colegiado.mjs
+          node scripts/validate-parcerias.mjs
+          node scripts/validate-defesas.mjs
+          python3 scripts/build_shell.py --check

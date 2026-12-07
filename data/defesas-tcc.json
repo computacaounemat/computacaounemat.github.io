@@ -1,0 +1,156 @@
+{
+  "total": 10,
+  "semester": "2026/2",
+  "defesas": [
+    {
+      "id": "mur_tcc_ind_2026_11_30_fellype",
+      "semester": "2026/2",
+      "student_name": "Fellype Retyelly Silva",
+      "title": "Levantamento e Análise de Software e Aplicativos Educacionais Gamificados para o Ensino de Educação Financeira nos Anos Finais do Ensino Fundamental.",
+      "advisor_name": "Profa. Dra. Adriana de Oliveira Dias",
+      "banca_members": [
+        "Prof. Dr. Ubirajara Martin Coelho",
+        "Prof. Me. Wesley Barbosa Thereza"
+      ],
+      "defense_date": "2026-11-30",
+      "defense_time": "13:00",
+      "location_or_link": "Campus de Alto Araguaia",
+      "campus": "Alto Araguaia"
+    },
+    {
+      "id": "mur_tcc_ind_2026_11_30_kaua",
+      "semester": "2026/2",
+      "student_name": "Kauã Cristian Campos Mathielo",
+      "title": "Levantamento de Requisitos e Modelagem de Banco de Dados para uma Plataforma de Apoio ao Ensino de Língua Inglesa: Projeto FluenTech.",
+      "advisor_name": "Prof. Esp. Elton Ricelli Ferreira de Rezende",
+      "banca_members": [
+        "Prof. Me. Wesley Barbosa Thereza",
+        "Prof. Dr. Carlinho Viana de Sousa"
+      ],
+      "defense_date": "2026-11-30",
+      "defense_time": "18:30",
+      "location_or_link": "Campus de Alto Araguaia",
+      "campus": "Alto Araguaia"
+    },
+    {
+      "id": "mur_tcc_ind_2026_11_30_kelvin",
+      "semester": "2026/2",
+      "student_name": "Kelvin Rodrigo de Carvalho Santi",
+      "title": "Tecnologias Computacionais Aplicadas ao Mapeamento e à Pulverização com Drones Agrícolas: Revisão e Estudos Demonstrativos com DJI Mavic e Agras T40.",
+      "advisor_name": "Prof. Me. Lucas Kriesel Sperotto",
+      "banca_members": [
+        "Prof. Dr. Ubirajara Martin Coelho",
+        "Prof. Me. Wesley Barbosa Thereza"
+      ],
+      "defense_date": "2026-11-30",
+      "defense_time": "19:00",
+      "location_or_link": "Campus de Alto Araguaia",
+      "campus": "Alto Araguaia"
+    },
+    {
+      "id": "mur_tcc_ind_2026_11_30_samuel",
+      "semester": "2026/2",
+      "student_name": "Samuel Bernini Souza",
+      "title": "Revisão Exploratória sobre Qualidade de Software na Segurança de Sistemas Financeiros Digitais.",
+      "advisor_name": "Prof. Dr. Carlos Alex Sander Juvêncio Gulo",
+      "banca_members": [
+        "Prof. Adriano Perceguini dos Santos",
+        "Prof. Pierre Inácio de Freitas"
+      ],
+      "defense_date": "2026-11-30",
+      "defense_time": "19:30",
+      "location_or_link": "Presencial — Campus de Rondonópolis",
+      "campus": "Rondonópolis"
+    },
+    {
+      "id": "mur_tcc_ind_2026_11_30_guilherme_b",
+      "semester": "2026/2",
+      "student_name": "Guilherme Brito Motta",
+      "title": "O Papel do Business Intelligence na Cultura Data-Driven e na Gestão Estratégica das Organizações.",
+      "advisor_name": "Prof. Me. Wesley Barbosa Thereza",
+      "banca_members": [
+        "Prof. Esp. Elton Ricelli Ferreira de Rezende",
+        "Prof. Dr. Ubirajara Martin Coelho"
+      ],
+      "defense_date": "2026-11-30",
+      "defense_time": "19:30",
+      "location_or_link": "Campus de Rondonópolis",
+      "campus": "Rondonópolis"
+    },
+    {
+      "id": "mur_tcc_ind_2026_12_01_igor",
+      "semester": "2026/2",
+      "student_name": "Ígor de Andrade Tafarello",
+      "title": "FluenTable: Sistema Web para Potencializar a Prática de Conversação em Inglês.",
+      "advisor_name": "Prof. Me. Lucas Kriesel Sperotto",
+      "banca_members": [
+        "Prof. Me. Wesley Barbosa Thereza",
+        "Prof. Esp. Elton Ricelli Ferreira de Rezende"
+      ],
+      "defense_date": "2026-12-01",
+      "defense_time": "14:00",
+      "location_or_link": "Campus de Alto Araguaia",
+      "campus": "Alto Araguaia"
+    },
+    {
+      "id": "mur_tcc_ind_2026_12_01_emmanuel",
+      "semester": "2026/2",
+      "student_name": "Emmanuel Nunes Silva Fortes",
+      "title": "PixelScholar: Plataforma de Inteligência Artificial para Apoio à Revisão Sistemática de Literatura e Produção Acadêmica.",
+      "advisor_name": "Prof. Dr. Carlos Alex Sander Juvêncio Gulo",
+      "banca_members": [
+        "Prof. Me. Juvenal Silva Neto",
+        "Prof. Dr. Jemy Alex Mandujano Valle"
+      ],
+      "defense_date": "2026-12-01",
+      "defense_time": "19:30",
+      "location_or_link": "Rondonópolis · Google Meet: https://meet.google.com/roi-jrcw-jiu",
+      "campus": "Rondonópolis"
+    },
+    {
+      "id": "mur_tcc_ind_2026_12_02_italo",
+      "semester": "2026/2",
+      "student_name": "Ítalo Huan de Souza Pinto",
+      "title": "Revisão Sistemática sobre Métodos de Detecção de Deepfakes de Vídeo Baseados na Análise de Sinais Fisiológicos Inconsistentes.",
+      "advisor_name": "Profa. Dra. Adriana de Oliveira Dias",
+      "banca_members": [
+        "Prof. Dr. Max Robert Marinho",
+        "Prof. Me. Wesley Barbosa Thereza"
+      ],
+      "defense_date": "2026-12-02",
+      "defense_time": "19:00",
+      "location_or_link": "Campus de Rondonópolis",
+      "campus": "Rondonópolis"
+    },
+    {
+      "id": "mur_tcc_ind_2026_12_03_carlos",
+      "semester": "2026/2",
+      "student_name": "Carlos Eduardo Melo Mendes",
+      "title": "Detecção de Padrões de Instabilidade em Redes PPPoE por Meio de Análise Automatizada e Aprendizado de Máquina em Logs RADIUS.",
+      "advisor_name": "Prof. Me. Wesley Barbosa Thereza",
+      "banca_members": [
+        "Prof. Esp. Elton Ricelli Ferreira de Rezende",
+        "Prof. Me. Darley Domingos de Almeida (IFMT)"
+      ],
+      "defense_date": "2026-12-03",
+      "defense_time": "16:00",
+      "location_or_link": "Campus de Alto Araguaia",
+      "campus": "Alto Araguaia"
+    },
+    {
+      "id": "mur_tcc_ind_2026_12_03_isabelly",
+      "semester": "2026/2",
+      "student_name": "Isabelly Giovana Pereira Gomes",
+      "title": "Meu Caixa: Desenvolvimento da Lógica e Arquitetura de um Aplicativo Mobile Nativo para Gestão de Hortifruti Utilizando MVVM.",
+      "advisor_name": "Prof. Me. Wesley Barbosa Thereza",
+      "banca_members": [
+        "Prof. Me. Darley Domingos de Almeida (IFMT)",
+        "Prof. Esp. Elton Ricelli Ferreira de Rezende"
+      ],
+      "defense_date": "2026-12-03",
+      "defense_time": "17:00",
+      "location_or_link": "Campus de Alto Araguaia",
+      "campus": "Alto Araguaia"
+    }
+  ]
+}

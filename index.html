@@ -4,8 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ciência da Computação — UNEMAT | Alto Araguaia e Rondonópolis</title>
-<meta name="description" content="Portal oficial do Bacharelado em Ciência da Computação da UNEMAT (Alto Araguaia e Rondonópolis): horários, guias acadêmicos, estágio, TCC e laboratórios.">
-<link rel="icon" href="data:,">
+<meta name="description" content="Portal oficial do Bacharelado em Ciência da Computação da UNEMAT (Alto Araguaia e Rondonópolis): 77º no Brasil (RUF 2026), horários, guias acadêmicos, estágio, TCC, laboratórios e BCC Digital.">
+<link rel="icon" type="image/svg+xml" href="./marca/arquivos/logo_bcc_vertical.svg">
+<link rel="canonical" href="https://computacaounemat.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Ciência da Computação — UNEMAT">
+<meta property="og:title" content="Ciência da Computação — UNEMAT | Alto Araguaia e Rondonópolis">
+<meta property="og:description" content="77º em Computação no Brasil (RUF 2026), 2º em Mato Grosso e 1º no Sul de MT. Horários, guias oficiais, laboratórios, estágio, TCC e BCC Digital.">
+<meta property="og:url" content="https://computacaounemat.github.io/">
+<meta property="og:image" content="https://computacaounemat.github.io/selo77/assets/og-selo77.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ciência da Computação — UNEMAT">
+<meta name="twitter:description" content="Bacharelado público e gratuito em Alto Araguaia e Rondonópolis. 77º no RUF 2026.">
+<meta name="twitter:image" content="https://computacaounemat.github.io/selo77/assets/og-selo77.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Bacharelado em Ciência da Computação",
+  "description": "Formação pública e gratuita em computação, inteligência artificial e engenharia de software na UNEMAT (Alto Araguaia e Rondonópolis).",
+  "url": "https://computacaounemat.github.io/",
+  "inLanguage": "pt-BR",
+  "provider": {
+    "@type": "CollegeOrUniversity",
+    "name": "Universidade do Estado de Mato Grosso (UNEMAT)",
+    "url": "https://unemat.br/"
+  }
+}
+</script>
 <link rel="stylesheet" href="./assets/portal/portal-shell.css" media="print" onload="this.media='all'">
 <style>
 @font-face {
@@ -211,9 +240,68 @@ html, body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 24px;
-  padding-top: 16px;
+  gap: 10px 20px;
+  padding-top: 14px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+@media (min-width: 768px) {
+  .bcc-home-strip {
+    padding-right: 215px;
+  }
+}
+.bcc-home-impact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+}
+.bcc-impact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  text-decoration: none;
+  background: rgba(15, 23, 42, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.bcc-impact-pill strong {
+  color: #8dc63f;
+}
+.bcc-impact-pill:hover {
+  border-color: #009ee0;
+  background: rgba(0, 158, 224, 0.16);
+}
+.bcc-home-mural-live {
+  flex: 1 0 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  min-width: 0;
+}
+.bcc-mural-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8dc63f;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(141, 198, 63, 0.22);
+}
+.bcc-home-mural-live a {
+  color: #7dd3fc;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bcc-home-mural-live a:hover {
+  text-decoration: underline;
 }
 .bcc-home-strip a {
   color: #cbd5e1;
@@ -301,17 +389,37 @@ html, body {
       <div class="bcc-home-actions">
         <a class="bcc-home-cta" href="./horarios-2027-1/">Explorar Horários 2027/1 →</a>
         <a class="bcc-home-sec" href="./guia/">Guia do Estudante</a>
+        <a class="bcc-home-sec" href="./selo77/">Selo 77º · RUF 2026</a>
+      </div>
+      <div class="bcc-home-impact" aria-label="Indicadores verificados do curso">
+        <a class="bcc-impact-pill" href="./qualidade/"><strong>77º no Brasil</strong> · RUF 2026 (2º MT)</a>
+        <a class="bcc-impact-pill" href="./curso/"><strong>3.366h</strong> · Matriz PPC 2024</a>
+        <a class="bcc-impact-pill" href="./laboratorios/"><strong>6 Laboratórios</strong> · Pesquisa &amp; IA</a>
+        <a class="bcc-impact-pill" href="./secomp/"><strong>VII SECOMP</strong> · 1.100 participantes</a>
       </div>
     </section>
 
     <div class="bcc-mobile-globe-spacer" aria-hidden="true"></div>
 
     <nav class="bcc-home-strip" aria-label="Atalhos do curso">
+      <div id="bcc-home-mural-live" class="bcc-home-mural-live" hidden>
+        <span class="bcc-mural-dot" aria-hidden="true"></span>
+        <span>Mural:</span>
+        <a id="bcc-home-mural-link" href="https://ialxnder.fly.dev/mural/telao" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+      <a href="./curso/">O Curso</a>
+      <a href="./qualidade/">Qualidade</a>
+      <a href="./parcerias/">Parcerias</a>
+      <a href="./normas/">Colegiado</a>
+      <a href="./selo77/">Selo 77º</a>
       <a href="./estagio/">Estágio</a>
       <a href="./tcc/">TCC</a>
       <a href="./laboratorios/">Laboratórios</a>
       <a href="./docentes/">Corpo Docente</a>
+      <a href="./egressos/">Egressos</a>
       <a href="./marca/">Marca</a>
+      <a href="https://ialxnder.fly.dev/estudante" target="_blank" rel="noopener noreferrer">Meu BCC ↗</a>
+      <a href="https://ialxnder.fly.dev/" target="_blank" rel="noopener noreferrer">BCC Digital ↗</a>
       <a href="https://ialxnder.fly.dev/mural/telao" target="_blank" rel="noopener noreferrer">Mural Digital ↗</a>
       <span class="bcc-home-date">2027/1 inicia em <strong>22/02/2027</strong></span>
     </nav>
@@ -319,6 +427,8 @@ html, body {
 </main>
 
 <script src="./assets/portal/portal-shell.js" defer></script>
+<script src="./assets/portal/alx-voice-widget.js" defer></script>
+<script src="./assets/portal/portal-search.js" defer></script>
 <script>
 (() => {
   'use strict';
@@ -384,7 +494,8 @@ html, body {
     { label: 'SECOMP', href: './secomp/', col: '#c084fc' },
     { label: 'CRIAR', href: './laboratorios/#criar', col: '#8dc63f' },
     { label: 'Egressos', href: './egressos/', col: '#34d399' },
-    { label: 'Marca', href: './marca/', col: '#009ee0' },
+    { label: 'Selo 77º', href: './selo77/', col: '#8dc63f' },
+    { label: 'BCC Digital ↗', href: 'https://ialxnder.fly.dev/', external: true, col: '#009ee0' },
     { label: 'Mural ↗', href: 'https://ialxnder.fly.dev/mural/telao', external: true, col: '#38bdf8' }
   ];
   gctx.font = '700 11.5px system-ui, -apple-system, sans-serif';
@@ -674,6 +785,25 @@ html, body {
     }
     requestAnimationFrame(loop);
   })();
+})();
+(() => {
+  'use strict';
+  const box = document.getElementById('bcc-home-mural-live');
+  const link = document.getElementById('bcc-home-mural-link');
+  if (!box || !link) return;
+  fetch('./data/mural.json')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      const itens = data && Array.isArray(data.itens) ? data.itens : [];
+      if (!itens.length) return;
+      const top = itens[0];
+      const titulo = String(top.titulo || '').trim();
+      const quando = String(top.data_evento || '').trim();
+      if (!titulo) return;
+      link.textContent = quando ? titulo + ' (' + quando + ')' : titulo;
+      box.hidden = false;
+    })
+    .catch(() => {});
 })();
 </script>
 </body>

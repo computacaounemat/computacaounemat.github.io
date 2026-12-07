@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qualidade e Impacto — Ciência da Computação — UNEMAT</title>
+  <meta name="description" content="Indicadores verificados de qualidade, RUF 2026 (77º no Brasil entre 592 IES), Guia da Faculdade e impacto da VII SECOMP na Ciência da Computação da UNEMAT.">
+  <link rel="canonical" href="https://computacaounemat.github.io/qualidade/">
+  <link rel="icon" type="image/svg+xml" href="../marca/arquivos/logo_bcc_vertical.svg">
+  <!-- BCC-PORTAL-HEAD:START -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../assets/portal/portal-shell.css">
+<!-- BCC-PORTAL-HEAD:END -->
+  <style>
+    @font-face { font-family: 'Aller'; src: url('../selo77/assets/fonts/Aller_Std_Rg.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Aller'; src: url('../selo77/assets/fonts/Aller_Std_Bd.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'Mesmerize'; src: url('../assets/fonts/mesmerize/mesmerize-bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+    :root { --bg: #0b0d0f; --surface: #121820; --surface-2: #161f29; --border: #253242; --cyan: #009EE0; --green: #8DC63F; --gold: #f59e0b; --text: #f8fafc; --text-soft: #cbd5e1; --text-muted: #94a3b8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: radial-gradient(circle at top right, rgba(141,198,63,0.09), transparent 45%), var(--bg); color: var(--text); font-family: 'Aller', system-ui, -apple-system, sans-serif; line-height: 1.55; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 26px 20px 72px; }
+    .hero { background: linear-gradient(135deg, rgba(141,198,63,0.12), rgba(0,158,224,0.1)); border: 1px solid rgba(141,198,63,0.34); border-radius: 18px; padding: 28px; margin-bottom: 24px; }
+    .eyebrow { display: inline-block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--green); margin-bottom: 8px; }
+    h1, h2, h3 { font-family: 'Mesmerize', sans-serif; margin: 0 0 10px; }
+    h1 { font-size: clamp(1.7rem, 3vw, 2.35rem); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 22px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; }
+    .big-num { font-size: 2.1rem; font-weight: 700; font-family: 'Mesmerize', sans-serif; color: var(--green); margin: 4px 0; }
+    .bars { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .bar-row { display: grid; grid-template-columns: 64px 1fr 64px; gap: 10px; align-items: center; font-size: 0.9rem; }
+    .bar-track { height: 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--green)); border-radius: 999px; }
+    .note { background: rgba(0,158,224,0.08); border-left: 3px solid var(--cyan); border-radius: 8px; padding: 12px 14px; font-size: 0.9rem; color: var(--text-soft); margin-top: 12px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 0.9rem; border: 1px solid var(--border); color: var(--text); background: var(--surface-2); }
+    .btn.primary { background: var(--green); color: #061108; border-color: var(--green); }
+  </style>
+</head>
+<body>
+<!-- BCC-PORTAL-SHELL:START -->
+<a class="bcc-skip-link" href="#bcc-conteudo-principal">Pular para o conteúdo principal</a>
+<div id="bcc-sidebar-overlay" class="bcc-sidebar-overlay" aria-hidden="true"></div>
+<div class="bcc-shell">
+  <aside id="bcc-sidebar" class="bcc-sidebar" aria-label="Menu principal do curso">
+    <div class="bcc-sidebar-brand">
+      <button type="button" id="bcc-btn-close-sidebar" class="bcc-close-btn" aria-label="Fechar menu">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <a href="../" class="bcc-brand-link">
+        <img src="../marca/arquivos/logo_bcc_horizontal_fundo_transparente_texto_branco.png" alt="Ciência da Computação — UNEMAT" class="bcc-brand-logo">
+        <span class="bcc-brand-sub">UNEMAT · Alto Araguaia &amp; Rondonópolis</span>
+      </a>
+    </div>
+    <nav class="bcc-nav" aria-label="Navegação do portal">
+      <p class="bcc-nav-group-label">Menu Principal</p>
+      <ul class="bcc-nav-list">
+          <li><a href="../" class="bcc-nav-link"><i class="fa-solid fa-house bcc-nav-icon" style="color:#009EE0;" aria-hidden="true"></i><span>Início</span></a></li>
+          <li><a href="../curso/" class="bcc-nav-link"><i class="fa-solid fa-layer-group bcc-nav-icon" style="color:#38bdf8;" aria-hidden="true"></i><span>O Curso e Matriz</span></a></li>
+          <li><a href="../horarios-2027-1/" class="bcc-nav-link"><i class="fa-solid fa-calendar-days bcc-nav-icon" style="color:#8DC63F;" aria-hidden="true"></i><span>Horários 2027/1</span><span class="bcc-nav-badge bcc-nav-badge--green">Atual</span></a></li>
+          <li><a href="../horarios-2026-2/" class="bcc-nav-link"><i class="fa-solid fa-calendar-days bcc-nav-icon" style="color:#009EE0;" aria-hidden="true"></i><span>Horários 2026/2</span></a></li>
+          <li><a href="../guia/" class="bcc-nav-link"><i class="fa-solid fa-book-open bcc-nav-icon" style="color:#34d399;" aria-hidden="true"></i><span>Guia do Estudante</span></a></li>
+          <li><a href="../estagio/" class="bcc-nav-link"><i class="fa-solid fa-briefcase bcc-nav-icon" style="color:#38bdf8;" aria-hidden="true"></i><span>Guia do Estágio</span></a></li>
+          <li><a href="../tcc/" class="bcc-nav-link"><i class="fa-solid fa-graduation-cap bcc-nav-icon" style="color:#fbbf24;" aria-hidden="true"></i><span>Guia do TCC</span></a></li>
+          <li><a href="../qualidade/" class="bcc-nav-link is-active" aria-current="page"><i class="fa-solid fa-chart-line bcc-nav-icon" style="color:#8DC63F;" aria-hidden="true"></i><span>Qualidade e Impacto</span></a></li>
+          <li><a href="../parcerias/" class="bcc-nav-link"><i class="fa-solid fa-handshake bcc-nav-icon" style="color:#38bdf8;" aria-hidden="true"></i><span>Parcerias e Empresas</span></a></li>
+          <li><a href="../normas/" class="bcc-nav-link"><i class="fa-solid fa-scale-balanced bcc-nav-icon" style="color:#a78bfa;" aria-hidden="true"></i><span>Colegiado e Normas</span></a></li>
+          <li><a href="../marca/" class="bcc-nav-link"><i class="fa-solid fa-palette bcc-nav-icon" style="color:#22d3ee;" aria-hidden="true"></i><span>Marca do Curso</span></a></li>
+          <li><a href="../selo77/" class="bcc-nav-link"><i class="fa-solid fa-award bcc-nav-icon" style="color:#8DC63F;" aria-hidden="true"></i><span>Selo 77º (RUF)</span><span class="bcc-nav-badge bcc-nav-badge--green">RUF</span></a></li>
+          <li><a href="../secomp/" class="bcc-nav-link"><i class="fa-solid fa-microchip bcc-nav-icon" style="color:#c084fc;" aria-hidden="true"></i><span>SECOMP 2026</span></a></li>
+          <li><a href="../eventos/" class="bcc-nav-link"><i class="fa-solid fa-clock-rotate-left bcc-nav-icon" style="color:#8DC63F;" aria-hidden="true"></i><span>Memória de Eventos</span></a></li>
+          <li><a href="../laboratorios/" class="bcc-nav-link"><i class="fa-solid fa-flask bcc-nav-icon" style="color:#22d3ee;" aria-hidden="true"></i><span>Laboratórios e Projetos</span></a></li>
+          <li><a href="../docentes/" class="bcc-nav-link"><i class="fa-solid fa-chalkboard-user bcc-nav-icon" style="color:#8DC63F;" aria-hidden="true"></i><span>Corpo Docente</span></a></li>
+          <li><a href="../egressos/" class="bcc-nav-link"><i class="fa-solid fa-user-graduate bcc-nav-icon" style="color:#34d399;" aria-hidden="true"></i><span>Rede de Egressos</span></a></li>
+      </ul>
+      <p class="bcc-nav-group-label">Sistemas Online</p>
+      <ul class="bcc-nav-list">
+          <li><a href="https://ialxnder.fly.dev/mural/telao" class="bcc-nav-link" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-tv bcc-nav-icon" style="color:#38bdf8;" aria-hidden="true"></i><span>Mural Digital</span></a></li>
+          <li><a href="https://ialxnder.fly.dev/estagio" class="bcc-nav-link" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-signature bcc-nav-icon" style="color:#38bdf8;" aria-hidden="true"></i><span>Portal de Estágio</span></a></li>
+          <li><a href="https://ialxnder.fly.dev/tcc" class="bcc-nav-link" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-book-bookmark bcc-nav-icon" style="color:#fbbf24;" aria-hidden="true"></i><span>Portal de TCC</span></a></li>
+          <li><a href="https://ialxnder.fly.dev/planos" class="bcc-nav-link" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-clipboard-check bcc-nav-icon" style="color:#34d399;" aria-hidden="true"></i><span>Validador de Planos</span></a></li>
+          <li><a href="https://ialxnder.fly.dev/camisetas" class="bcc-nav-link" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-shirt bcc-nav-icon" style="color:#22d3ee;" aria-hidden="true"></i><span>Camiseta BCC</span><span class="bcc-nav-badge">R$ 35</span></a></li>
+          <li><a href="https://sistema-unemat.vercel.app/" class="bcc-nav-link" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-computer bcc-nav-icon" style="color:#94a3b8;" aria-hidden="true"></i><span>Agenda de Laboratórios</span></a></li>
+          <li><a href="https://ialxnder.fly.dev/mural/assistente" class="bcc-nav-link" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-robot bcc-nav-icon" style="color:#38bdf8;" aria-hidden="true"></i><span>Assistente Virtual</span><span class="bcc-nav-badge bcc-nav-badge--cyan">BCC Digital</span></a></li>
+      </ul>
+      <p class="bcc-nav-group-label">Links Externos</p>
+      <ul class="bcc-nav-list">
+          <li><a href="https://sigaa.unemat.br/sigaa/verTelaLogin.do" class="bcc-nav-link" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-building-columns bcc-nav-icon" style="color:#94a3b8;" aria-hidden="true"></i><span>SIGAA UNEMAT</span></a></li>
+          <li><a href="https://unemat.br/" class="bcc-nav-link" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-globe bcc-nav-icon" style="color:#94a3b8;" aria-hidden="true"></i><span>Portal UNEMAT</span></a></li>
+          <li><a href="https://www.instagram.com/computacao.unemataia/" class="bcc-nav-link" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram bcc-nav-icon" style="color:#34d399;" aria-hidden="true"></i><span>Instagram do Curso</span></a></li>
+      </ul>
+    </nav>
+    <div class="bcc-sidebar-footer">
+      <p class="bcc-sidebar-footer-title">Secretaria Acadêmica</p>
+      <p class="bcc-sidebar-footer-row"><strong>Alto Araguaia:</strong> 08h–11h / 13h30–17h30</p>
+      <p class="bcc-sidebar-footer-row"><strong>Rondonópolis:</strong> 08h–11h / 14h–21h30</p>
+    </div>
+  </aside>
+  <div class="bcc-main-col">
+    <div class="bcc-mobile-topbar">
+      <button type="button" id="bcc-btn-hamburger" class="bcc-hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="bcc-sidebar">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <a href="../" class="bcc-mobile-title">Qualidade e Impacto</a>
+      <span class="bcc-mobile-campus">UNEMAT BCC</span>
+    </div>
+    <div id="bcc-conteudo-principal" class="bcc-content" tabindex="-1">
+<!-- BCC-PORTAL-SHELL:END -->
+  <div class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Transparência e Desempenho Verificado</span>
+      <h1>Qualidade, Indicadores e Impacto Social</h1>
+      <p style="color:var(--text-soft);max-width:820px;margin:0;">Resultados auditáveis do curso de Ciência da Computação e do desempenho institucional da UNEMAT na área de Computação, publicados sem arredondamentos nem estimativas.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="../selo77/">Gerar Selo Comemorativo 77º</a>
+        <a class="btn" href="../secomp/">Ver Balanço VII SECOMP 2026</a>
+        <a class="btn" href="../egressos/">Rede de Egressos</a>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <span class="eyebrow">RUF 2026 · Folha de S.Paulo</span>
+        <div class="big-num">77º no Brasil</div>
+        <p style="color:var(--text-soft);margin:0;">Entre <strong>592 instituições</strong> avaliadas em Computação · <strong>2º em Mato Grosso</strong> · <strong>1º na Região Sul de MT</strong>.</p>
+        <div id="ruf-bars" class="bars"></div>
+        <div id="ruf-nota" class="note"></div>
+      </section>
+
+      <section class="card">
+        <span class="eyebrow">Guia da Faculdade · Estadão / Quero</span>
+        <div class="big-num">4★ (2025) · 3★ (2026)</div>
+        <p style="color:var(--text-soft);margin:0;">Avaliação do curso no Câmpus de Alto Araguaia em três dimensões: Corpo Docente, Projeto Didático Pedagógico e Infraestrutura.</p>
+        <div id="guia-list" class="bars"></div>
+      </section>
+
+      <section class="card">
+        <span class="eyebrow">VII SECOMP 2026 · Chancela SBC</span>
+        <div class="big-num">+1.100 participantes</div>
+        <p style="color:var(--text-soft);margin:0;">Realizada em Rondonópolis (06 a 11/06/2026), com forte impacto regional e inclusão.</p>
+        <ul id="secomp-list" style="color:var(--text-soft);padding-left:18px;margin-top:12px;"></ul>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Avaliação Oficial INEP / e-MEC (ENADE, CPC e IGC)</h2>
+      <p id="inep-status" style="color:var(--text-soft);margin:6px 0 0;"></p>
+      <div class="note">Por governança documental (skill <code>indicadores-qualidade-curso</code>), indicadores do INEP/e-MEC só entram em números após incorporação do boletim oficial correspondente, evitando estimativas ou citações sem fonte primária.</div>
+    </section>
+  </div>
+<!-- BCC-PORTAL-SHELL:CLOSE-START -->
+    </div>
+  </div>
+</div>
+<script src="../assets/portal/portal-shell.js" defer></script>
+<script src="../assets/portal/alx-voice-widget.js" defer></script>
+<script src="../assets/portal/portal-search.js" defer></script>
+<!-- BCC-PORTAL-SHELL:CLOSE-END -->
+<script>
+(function() {
+  fetch('../data/indicadores.json')
+    .then(r => r.json())
+    .then(d => {
+      const rufBars = document.getElementById('ruf-bars');
+      (d.ruf?.serie_historica || []).forEach(p => {
+        const row = document.createElement('div');
+        row.className = 'bar-row';
+        const yr = document.createElement('strong');
+        yr.textContent = String(p.ano);
+        const track = document.createElement('div');
+        track.className = 'bar-track';
+        const fill = document.createElement('div');
+        fill.className = 'bar-fill';
+        const pct = Math.max(20, Math.min(100, Math.round((200 - p.posicao_brasil) / 140 * 100)));
+        fill.style.width = pct + '%';
+        track.appendChild(fill);
+        const pos = document.createElement('span');
+        pos.textContent = `${p.posicao_brasil}º`;
+        row.append(yr, track, pos);
+        rufBars.appendChild(row);
+      });
+      document.getElementById('ruf-nota').textContent = d.ruf?.abrangencia || '';
+
+      const guia = document.getElementById('guia-list');
+      (d.guia_da_faculdade?.edicoes || []).forEach(e => {
+        const p = document.createElement('div');
+        p.style.cssText = 'padding:8px 10px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;font-size:0.9rem;';
+        p.textContent = `${e.ano}: ${e.estrelas} estrelas (média final ${String(e.media_final).replace('.', ',')} · média do ano ${String(e.media_ano).replace('.', ',')})`;
+        guia.appendChild(p);
+      });
+
+      const secomp = document.getElementById('secomp-list');
+      const ex = d.extensao_e_eventos || {};
+      [
+        `${ex.inscritos_oficiais || 425} inscritos oficiais e mais de ${ex.participantes_totais || 1100} participantes em 6 dias`,
+        `Mais de ${ex.escolas_publicas || 340} alunos e professores da rede pública na Carreta da Ciência`,
+        `Cerca de ${ex.inclusao_kobra || 120} jovens da Associação KOBRA em ações de inclusão`,
+        `${ex.campus_unemat_presentes || 6} câmpus da UNEMAT representados e ${ex.laboratorios_ativos || 6} laboratórios de ensino, pesquisa e extensão`,
+      ].forEach(txt => {
+        const li = document.createElement('li');
+        li.textContent = txt;
+        secomp.appendChild(li);
+      });
+
+      document.getElementById('inep-status').textContent =
+        `${d.inep_emec?.status || ''} — ENADE: ${d.inep_emec?.enade || ''}.`;
+    });
+})();
+</script>
+</body>
+</html>

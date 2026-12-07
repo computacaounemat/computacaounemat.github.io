@@ -12,6 +12,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 import re
+import sys
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,12 +34,17 @@ class PageSpec:
 
 
 PAGES: list[PageSpec] = [
+    PageSpec("curso/index.html", "curso", "../", "O Curso e Matriz"),
     PageSpec("horarios-2027-1/index.html", "horarios-2027-1", "../", "Horários 2027/1"),
     PageSpec("horarios-2026-2/index.html", "horarios-2026-2", "../", "Horários 2026/2"),
     PageSpec("guia/index.html", "guia", "../", "Guia do Estudante"),
     PageSpec("estagio/index.html", "estagio", "../", "Guia do Estágio"),
     PageSpec("tcc/index.html", "tcc", "../", "Guia do TCC"),
+    PageSpec("qualidade/index.html", "qualidade", "../", "Qualidade e Impacto"),
+    PageSpec("parcerias/index.html", "parcerias", "../", "Parcerias e Empresas"),
+    PageSpec("normas/index.html", "normas", "../", "Colegiado e Normas"),
     PageSpec("marca/index.html", "marca", "../", "Marca do Curso"),
+    PageSpec("selo77/index.html", "selo77", "../", "Selo 77º (RUF 2026)"),
     PageSpec("secomp/index.html", "secomp", "../", "SECOMP 2026"),
     PageSpec("eventos/index.html", "eventos", "../", "Memória de Eventos"),
     PageSpec("laboratorios/index.html", "laboratorios", "../", "Laboratórios e Projetos"),
@@ -98,6 +104,7 @@ def render_open(spec: PageSpec) -> str:
             "Início",
             active=(a == "inicio"),
         ),
+        nav_link(f"{p}curso/", "fa-solid fa-layer-group", "#38bdf8", "O Curso e Matriz", active=(a == "curso")),
         nav_link(
             f"{p}horarios-2027-1/",
             "fa-solid fa-calendar-days",
@@ -116,7 +123,18 @@ def render_open(spec: PageSpec) -> str:
         nav_link(f"{p}guia/", "fa-solid fa-book-open", "#34d399", "Guia do Estudante", active=(a == "guia")),
         nav_link(f"{p}estagio/", "fa-solid fa-briefcase", "#38bdf8", "Guia do Estágio", active=(a == "estagio")),
         nav_link(f"{p}tcc/", "fa-solid fa-graduation-cap", "#fbbf24", "Guia do TCC", active=(a == "tcc")),
+        nav_link(f"{p}qualidade/", "fa-solid fa-chart-line", "#8DC63F", "Qualidade e Impacto", active=(a == "qualidade")),
+        nav_link(f"{p}parcerias/", "fa-solid fa-handshake", "#38bdf8", "Parcerias e Empresas", active=(a == "parcerias")),
+        nav_link(f"{p}normas/", "fa-solid fa-scale-balanced", "#a78bfa", "Colegiado e Normas", active=(a == "normas")),
         nav_link(f"{p}marca/", "fa-solid fa-palette", "#22d3ee", "Marca do Curso", active=(a == "marca")),
+        nav_link(
+            f"{p}selo77/",
+            "fa-solid fa-award",
+            "#8DC63F",
+            "Selo 77º (RUF)",
+            active=(a == "selo77"),
+            badge=("RUF", "green"),
+        ),
         nav_link(f"{p}secomp/", "fa-solid fa-microchip", "#c084fc", "SECOMP 2026", active=(a == "secomp")),
         nav_link(f"{p}eventos/", "fa-solid fa-clock-rotate-left", "#8DC63F", "Memória de Eventos", active=(a == "eventos")),
         nav_link(f"{p}laboratorios/", "fa-solid fa-flask", "#22d3ee", "Laboratórios e Projetos", active=(a == "laboratorios")),
@@ -174,7 +192,7 @@ def render_open(spec: PageSpec) -> str:
             "#38bdf8",
             "Assistente Virtual",
             external=True,
-            badge=("iALXnder", "cyan"),
+            badge=("BCC Digital", "cyan"),
         ),
     ]
 
@@ -261,6 +279,7 @@ def render_close(prefix: str) -> str:
             "</div>",
             f'<script src="{prefix}assets/portal/portal-shell.js" defer></script>',
             f'<script src="{prefix}assets/portal/alx-voice-widget.js" defer></script>',
+            f'<script src="{prefix}assets/portal/portal-search.js" defer></script>',
             CLOSE_END,
         ]
     )
@@ -273,16 +292,28 @@ def replace_block(text: str, start_marker: str, end_marker: str, replacement: st
     return pattern.sub(lambda _: replacement, text, count=1)
 
 
-def sync_all() -> None:
+def sync_all(*, check_only: bool = False) -> bool:
+    changed = False
     for spec in PAGES:
         path = ROOT / spec.rel_path
         text = path.read_text(encoding="utf-8")
-        text = replace_block(text, HEAD_START, HEAD_END, render_head(spec.prefix))
-        text = replace_block(text, OPEN_START, OPEN_END, render_open(spec))
-        text = replace_block(text, CLOSE_START, CLOSE_END, render_close(spec.prefix))
-        path.write_text(text, encoding="utf-8")
-        print(f"SYNCED: {spec.rel_path} (active={spec.page_id})")
+        updated = replace_block(text, HEAD_START, HEAD_END, render_head(spec.prefix))
+        updated = replace_block(updated, OPEN_START, OPEN_END, render_open(spec))
+        updated = replace_block(updated, CLOSE_START, CLOSE_END, render_close(spec.prefix))
+        if updated != text:
+            changed = True
+            if check_only:
+                print(f"OUT_OF_SYNC: {spec.rel_path}")
+            else:
+                path.write_text(updated, encoding="utf-8")
+                print(f"SYNCED: {spec.rel_path} (active={spec.page_id})")
+        elif not check_only:
+            print(f"OK: {spec.rel_path} (active={spec.page_id})")
+    return not changed
 
 
 if __name__ == "__main__":
-    sync_all()
+    is_check = "--check" in sys.argv[1:]
+    ok = sync_all(check_only=is_check)
+    if is_check and not ok:
+        raise SystemExit(1)
