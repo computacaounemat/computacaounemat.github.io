@@ -6,10 +6,7 @@
 <title>Ciência da Computação — UNEMAT | Alto Araguaia e Rondonópolis</title>
 <meta name="description" content="Portal oficial do Bacharelado em Ciência da Computação da UNEMAT (Alto Araguaia e Rondonópolis): horários, guias acadêmicos, estágio, TCC e laboratórios.">
 <link rel="icon" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="./assets/portal/portal-shell.css">
+<link rel="stylesheet" href="./assets/portal/portal-shell.css" media="print" onload="this.media='all'">
 <style>
 @font-face {
   font-family: 'Mesmerize';
@@ -20,18 +17,20 @@
 * { box-sizing: border-box; }
 html, body {
   margin: 0;
-  height: 100%;
+  min-height: 100%;
   background: #04060a;
   color: #f8fafc;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
-  overflow: hidden;
+}
+@media (min-width: 768px) {
+  html, body { height: 100%; overflow: hidden; }
 }
 .bcc-home {
   position: relative;
   overflow: hidden;
-  width: 100vw;
-  height: 100dvh;
+  width: 100%;
+  min-height: 100dvh;
   background: #04060a;
 }
 .bcc-home-canvas {
@@ -56,11 +55,11 @@ html, body {
 .bcc-home-veil {
   position: relative;
   z-index: 2;
-  height: 100dvh;
+  min-height: 100dvh;
   display: grid;
   grid-template-rows: auto 1fr auto;
-  padding: clamp(24px, 4vw, 44px) clamp(24px, 6vw, 72px);
-  background: radial-gradient(circle at 24% 50%, rgba(4, 6, 10, 0.78) 0%, rgba(4, 6, 10, 0.22) 62%, rgba(4, 6, 10, 0.65) 100%);
+  padding: clamp(18px, 4vw, 44px) clamp(18px, 6vw, 72px);
+  background: radial-gradient(circle at 24% 48%, rgba(4, 6, 10, 0.78) 0%, rgba(4, 6, 10, 0.25) 62%, rgba(4, 6, 10, 0.65) 100%);
   pointer-events: none;
 }
 .bcc-home-veil a,
@@ -71,7 +70,7 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 .bcc-home-brand {
@@ -80,7 +79,7 @@ html, body {
   text-decoration: none;
 }
 .bcc-home-brand .bcc-brand-logo {
-  height: 54px;
+  height: 52px;
   width: auto;
   display: block;
   object-fit: contain;
@@ -95,24 +94,23 @@ html, body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.72rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #cbd5e1;
-  padding: 6px 13px;
+  padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(10px);
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 .bcc-home-campi b {
   color: #8dc63f;
 }
 .bcc-home-hint {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.68rem;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.10em;
   text-transform: uppercase;
   color: #64748b;
 }
@@ -120,79 +118,80 @@ html, body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  max-width: 580px;
-  padding: 24px 0;
+  max-width: 560px;
+  padding: 20px 0;
 }
 .bcc-home-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #38bdf8;
-  margin: 0 0 16px;
+  margin: 0 0 12px;
 }
 .bcc-home-eyebrow::before {
   content: "";
-  width: 24px;
+  width: 22px;
   height: 2px;
   border-radius: 2px;
   background: linear-gradient(90deg, #009ee0, #8dc63f);
 }
 .bcc-home-hero h1 {
-  font-family: 'Mesmerize', 'Inter', system-ui, sans-serif;
+  font-family: 'Mesmerize', system-ui, -apple-system, sans-serif;
   font-weight: 300;
-  font-size: clamp(2.8rem, 6.8vw, 5.4rem);
-  line-height: 0.95;
+  font-size: clamp(2.35rem, 6.5vw, 5.2rem);
+  line-height: 0.96;
   letter-spacing: -0.03em;
   color: #ffffff;
-  margin: 0 0 20px;
+  margin: 0 0 16px;
 }
 .bcc-home-lead {
-  font-size: clamp(1rem, 1.4vw, 1.15rem);
-  line-height: 1.65;
+  font-size: clamp(0.95rem, 1.35vw, 1.12rem);
+  line-height: 1.6;
   color: #cbd5e1;
   max-width: 44ch;
-  margin: 0 0 32px;
+  margin: 0 0 26px;
 }
 .bcc-home-actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 .bcc-home-cta {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
-  padding: 15px 30px;
+  padding: 14px 26px;
   border-radius: 999px;
   text-decoration: none;
   font-weight: 700;
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   background: linear-gradient(135deg, #009ee0, #8dc63f);
   color: #04060a;
-  box-shadow: 0 12px 36px rgba(0, 158, 224, 0.34);
+  box-shadow: 0 10px 28px rgba(0, 158, 224, 0.3);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .bcc-home-cta:hover {
   transform: translateY(-2px);
-  box-shadow: 0 18px 46px rgba(141, 198, 63, 0.38);
+  box-shadow: 0 16px 38px rgba(141, 198, 63, 0.35);
 }
 .bcc-home-sec {
   display: inline-flex;
   align-items: center;
-  padding: 14px 24px;
+  justify-content: center;
+  padding: 13px 22px;
   border-radius: 999px;
   text-decoration: none;
   font-weight: 600;
   font-size: 0.9rem;
   color: #f8fafc;
   border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(4, 6, 10, 0.52);
-  backdrop-filter: blur(8px);
+  background: rgba(10, 14, 22, 0.72);
   transition: border-color 0.2s ease, background 0.2s ease;
 }
 .bcc-home-sec:hover {
@@ -205,19 +204,23 @@ html, body {
   outline: 2px solid #009ee0;
   outline-offset: 2px;
 }
+.bcc-mobile-globe-spacer {
+  display: none;
+}
 .bcc-home-strip {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 28px;
-  padding-top: 18px;
+  gap: 10px 24px;
+  padding-top: 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 .bcc-home-strip a {
-  color: #94a3b8;
+  color: #cbd5e1;
   text-decoration: none;
   font-size: 0.86rem;
   font-weight: 500;
+  padding: 4px 0;
   transition: color 0.15s ease;
 }
 .bcc-home-strip a:hover {
@@ -225,19 +228,47 @@ html, body {
 }
 .bcc-home-date {
   margin-left: auto;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.74rem;
-  color: #64748b;
+  color: #94a3b8;
 }
 .bcc-home-date strong {
   color: #8dc63f;
 }
 @media (max-width: 767px) {
   .bcc-home-brand .bcc-brand-logo {
-    height: 42px;
+    height: 38px;
+  }
+  .bcc-home-campi {
+    font-size: 0.66rem;
+    padding: 5px 10px;
   }
   .bcc-home-hint {
     display: none;
+  }
+  .bcc-home-veil {
+    grid-template-rows: auto auto auto auto;
+    gap: 8px;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+  .bcc-home-hero {
+    padding: 16px 0 8px;
+  }
+  .bcc-home-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .bcc-home-cta,
+  .bcc-home-sec {
+    width: 100%;
+    min-height: 46px;
+  }
+  .bcc-mobile-globe-spacer {
+    display: block;
+    height: 290px;
+  }
+  .bcc-home-strip {
+    gap: 8px 16px;
   }
   .bcc-home-date {
     margin-left: 0;
@@ -250,7 +281,7 @@ html, body {
 
 <main class="bcc-home" id="bcc-home-stage" aria-labelledby="bcc-home-titulo">
   <canvas class="bcc-home-canvas" id="bcc-flow-canvas" aria-hidden="true"></canvas>
-  <canvas class="bcc-home-canvas" id="bcc-globe-canvas" aria-label="Esfera 3D interativa com atalhos do menu principal"></canvas>
+  <canvas class="bcc-home-canvas" id="bcc-globe-canvas" aria-label="Esfera 3D interativa com atalhos do curso"></canvas>
 
   <div class="bcc-home-veil">
     <header class="bcc-home-top">
@@ -273,6 +304,8 @@ html, body {
       </div>
     </section>
 
+    <div class="bcc-mobile-globe-spacer" aria-hidden="true"></div>
+
     <nav class="bcc-home-strip" aria-label="Atalhos do curso">
       <a href="./estagio/">Estágio</a>
       <a href="./tcc/">TCC</a>
@@ -292,13 +325,14 @@ html, body {
   const stage = document.getElementById('bcc-home-stage');
   const flowCanvas = document.getElementById('bcc-flow-canvas');
   const globeCanvas = document.getElementById('bcc-globe-canvas');
+  const mobileSpacer = document.querySelector('.bcc-mobile-globe-spacer');
   if (!stage || !flowCanvas || !globeCanvas) return;
 
   const fctx = flowCanvas.getContext('2d');
   const gctx = globeCanvas.getContext('2d');
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let w = 0, h = 0, dpr = 1;
   let mx = -9999, my = -9999;
   let rx = 0.28, ry = 0.2, drag = false, lx = 0, ly = 0;
 
@@ -306,7 +340,7 @@ html, body {
     const rect = stage.getBoundingClientRect();
     w = Math.max(320, Math.round(rect.width));
     h = Math.max(360, Math.round(rect.height));
-    dpr = Math.min(window.devicePixelRatio || 1, w < 768 ? 1.5 : 2);
+    dpr = Math.min(window.devicePixelRatio || 1, w < 768 ? 1.25 : 2);
     [flowCanvas, globeCanvas].forEach((c) => {
       c.width = w * dpr;
       c.height = h * dpr;
@@ -324,39 +358,41 @@ html, body {
     window.addEventListener('resize', resize);
   }
 
-  /* 1. Campo Vetorial de Fluxo (adaptado para zero gargalo em mobile e desktop) */
-  const N_PARTICLES = w < 768 ? 140 : 220;
+  const isMobile = w < 768;
+
+  /* 1. Campo Vetorial de Fluxo leve */
+  const N_PARTICLES = isMobile ? 48 : 200;
   const particles = Array.from({ length: N_PARTICLES }, (_, i) => ({
     x: Math.random() * w,
     y: Math.random() * h,
     hue: i % 3 === 0 ? '141,198,63' : '0,158,224',
-    spd: 1.0 + Math.random() * 1.25
+    spd: 0.95 + Math.random() * 1.2
   }));
 
-  /* 2. Esfera 3D de Fibonacci com todos os laboratórios oficiais e itens do menu */
+  /* 2. Esfera 3D de Fibonacci com os 6 laboratórios oficiais e atalhos principais */
   const menuNodes = [
     { label: 'Horários 2027/1', href: './horarios-2027-1/', col: '#8dc63f' },
     { label: 'PIXEL', href: './laboratorios/#pixel', col: '#22d3ee' },
-    { label: 'Guia do Estudante', href: './guia/', col: '#34d399' },
+    { label: 'Guia', href: './guia/', col: '#34d399' },
     { label: 'LIAC', href: './laboratorios/#liac', col: '#009ee0' },
     { label: 'Estágio', href: './estagio/', col: '#38bdf8' },
     { label: 'LESE', href: './laboratorios/#lese', col: '#8dc63f' },
     { label: 'TCC', href: './tcc/', col: '#fbbf24' },
     { label: 'LEIA', href: './laboratorios/#leia', col: '#22d3ee' },
-    { label: 'Corpo Docente', href: './docentes/', col: '#8dc63f' },
+    { label: 'Docentes', href: './docentes/', col: '#8dc63f' },
     { label: 'IRIS', href: './laboratorios/#iris', col: '#009ee0' },
-    { label: 'SECOMP 2026', href: './secomp/', col: '#c084fc' },
+    { label: 'SECOMP', href: './secomp/', col: '#c084fc' },
     { label: 'CRIAR', href: './laboratorios/#criar', col: '#8dc63f' },
     { label: 'Egressos', href: './egressos/', col: '#34d399' },
-    { label: 'Marca do Curso', href: './marca/', col: '#009ee0' },
-    { label: 'Mural Digital ↗', href: 'https://ialxnder.fly.dev/mural', external: true, col: '#38bdf8' }
+    { label: 'Marca', href: './marca/', col: '#009ee0' },
+    { label: 'Mural ↗', href: 'https://ialxnder.fly.dev/mural', external: true, col: '#38bdf8' }
   ];
-  gctx.font = '700 12px Inter, system-ui, sans-serif';
+  gctx.font = '700 11.5px system-ui, -apple-system, sans-serif';
   menuNodes.forEach((m) => {
     m.tw = Math.ceil(gctx.measureText(m.label).width);
   });
 
-  const N_NODES = 120;
+  const N_NODES = isMobile ? 60 : 120;
   const step = Math.floor(N_NODES / menuNodes.length);
   const golden = Math.PI * (3 - Math.sqrt(5));
   const nodes = Array.from({ length: N_NODES }, (_, i) => {
@@ -374,13 +410,12 @@ html, body {
     };
   });
 
-  /* Pré-calcula arestas 3D uma única vez (evita O(N^2) por quadro) */
+  const edgeThreshold = isMobile ? 0.58 : 0.42;
   const edges = [];
   for (let i = 0; i < nodes.length; i++) {
     for (let j = i + 1; j < nodes.length; j++) {
       const a = nodes[i], b = nodes[j];
-      const d3 = Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
-      if (d3 < 0.42) {
+      if (Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) < edgeThreshold) {
         edges.push([i, j, a.col]);
       }
     }
@@ -470,7 +505,7 @@ html, body {
   window.addEventListener('touchend', (e) => {
     if (!drag) return;
     drag = false;
-    if (dragDist < 8 && e.changedTouches && e.changedTouches.length) {
+    if (dragDist < 10 && e.changedTouches && e.changedTouches.length) {
       const t0 = e.changedTouches[0];
       updatePointer(t0.clientX, t0.clientY);
       const tapped = findHitTarget(mx, my);
@@ -487,7 +522,7 @@ html, body {
   let t = 0;
 
   function drawFlowStep() {
-    fctx.fillStyle = 'rgba(4, 6, 10, 0.08)';
+    fctx.fillStyle = 'rgba(4, 6, 10, 0.09)';
     fctx.fillRect(0, 0, w, h);
 
     for (const p of particles) {
@@ -497,8 +532,8 @@ html, body {
       const dx = p.x - mx;
       const dy = p.y - my;
       const dist = Math.hypot(dx, dy);
-      if (dist < 170) {
-        angle += Math.atan2(dy, dx) * (1 - dist / 170) * 1.35;
+      if (dist < 160) {
+        angle += Math.atan2(dy, dx) * (1 - dist / 160) * 1.3;
       }
 
       const px = p.x;
@@ -506,8 +541,8 @@ html, body {
       p.x += Math.cos(angle) * p.spd;
       p.y += Math.sin(angle) * p.spd;
 
-      fctx.strokeStyle = 'rgba(' + p.hue + ', 0.48)';
-      fctx.lineWidth = 1.25;
+      fctx.strokeStyle = 'rgba(' + p.hue + ', 0.45)';
+      fctx.lineWidth = 1.2;
       fctx.beginPath();
       fctx.moveTo(px, py);
       fctx.lineTo(p.x, p.y);
@@ -520,12 +555,23 @@ html, body {
     }
   }
 
+  function getGlobeCenter() {
+    if (w >= 768) {
+      return { cx: w * 0.68, cy: h * 0.5, rad: Math.min(w, h) * 0.34 };
+    }
+    let cy = h * 0.68;
+    if (mobileSpacer) {
+      const sr = mobileSpacer.getBoundingClientRect();
+      const st = stage.getBoundingClientRect();
+      cy = (sr.top - st.top) + sr.height * 0.5;
+    }
+    return { cx: w * 0.5, cy, rad: Math.min(w * 0.36, 132) };
+  }
+
   function drawGlobe() {
     gctx.clearRect(0, 0, w, h);
-    const wide = w > 820;
-    const cx = wide ? w * 0.68 : w * 0.52;
-    const cy = wide ? h * 0.5 : h * 0.55;
-    const rad = Math.min(w, h) * (wide ? 0.34 : 0.34);
+    const { cx, cy, rad } = getGlobeCenter();
+    const zMin = w < 768 ? 0.12 : -0.15;
 
     const cosY = Math.cos(ry), sinY = Math.sin(ry);
     const cosX = Math.cos(rx), sinX = Math.sin(rx);
@@ -570,20 +616,20 @@ html, body {
       gctx.globalAlpha = isHovered ? 1 : alpha;
       gctx.fillStyle = p.col;
       gctx.beginPath();
-      gctx.arc(p.sx, p.sy, (isMenu ? (isHovered ? 6 : 4.5) : 2.1) * p.fov, 0, Math.PI * 2);
+      gctx.arc(p.sx, p.sy, (isMenu ? (isHovered ? 6 : 4.2) : 2.0) * p.fov, 0, Math.PI * 2);
       gctx.fill();
 
-      if (isMenu && p.z > -0.15) {
-        gctx.font = (isHovered ? '700 ' : '600 ') + '12px Inter, system-ui, sans-serif';
+      if (isMenu && p.z > zMin) {
+        gctx.font = (isHovered ? '700 ' : '600 ') + '11.5px system-ui, -apple-system, sans-serif';
         const text = p.item.label;
         const tw = p.item.tw;
-        const bx = p.sx + 9;
-        const by = p.sy - 12;
-        const bw = tw + 16;
-        const bh = 24;
+        const bw = tw + 14;
+        const bh = 22;
+        const bx = Math.min(w - bw - 8, Math.max(8, p.sx + 8));
+        const by = p.sy - 11;
 
         gctx.globalAlpha = isHovered ? 0.98 : Math.min(0.92, alpha + 0.15);
-        gctx.fillStyle = isHovered ? p.col : 'rgba(10, 14, 22, 0.84)';
+        gctx.fillStyle = isHovered ? p.col : 'rgba(10, 14, 22, 0.88)';
         gctx.strokeStyle = isHovered ? '#ffffff' : p.col;
         gctx.lineWidth = isHovered ? 1.5 : 1;
         gctx.beginPath();
@@ -596,11 +642,11 @@ html, body {
         gctx.stroke();
 
         gctx.fillStyle = isHovered ? '#04060a' : '#f8fafc';
-        gctx.fillText(text, bx + 8, p.sy + 4);
+        gctx.fillText(text, bx + 7, by + 15);
 
         hitTargets.push({
           item: p.item,
-          x1: p.sx - 10,
+          x1: bx - 4,
           y1: by - 4,
           x2: bx + bw + 4,
           y2: by + bh + 4
@@ -611,7 +657,7 @@ html, body {
   }
 
   if (reduce) {
-    for (let k = 0; k < 28; k++) { t += 0.01; drawFlowStep(); }
+    for (let k = 0; k < 24; k++) { t += 0.01; drawFlowStep(); }
     drawGlobe();
     return;
   }
@@ -632,4 +678,3 @@ html, body {
 </script>
 </body>
 </html>
- está qrad

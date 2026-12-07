@@ -95,11 +95,13 @@
       a.setAttribute('rel', tokens.join(' '));
     });
 
-    // Vinheta na primeira visita do navegador (apenas na home), minimizando para o logo da barra lateral
+    // Vinheta na primeira visita do navegador (apenas desktop na home, após load, minimizando para o logo)
     var path = window.location.pathname || '/';
     var isHome = path === '/' || path === '/index.html' || /\/computacaounemat\.github\.io\/(index\.html)?$/.test(path);
     var storageKey = 'bcc_portal_vinheta_vista_v1';
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var isMobileViewport = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
+    var saveData = navigator.connection && navigator.connection.saveData;
     var alreadySeen = false;
     try {
       alreadySeen = window.localStorage.getItem(storageKey) === '1';
@@ -107,7 +109,7 @@
       alreadySeen = false;
     }
 
-    if (isHome && !alreadySeen && !reduceMotion) {
+    if (isHome && !alreadySeen && !reduceMotion && !isMobileViewport && !saveData) {
       try {
         window.localStorage.setItem(storageKey, '1');
       } catch (_e2) {}
