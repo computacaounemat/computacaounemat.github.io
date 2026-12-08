@@ -122,6 +122,7 @@
     }
     .hero-tag {
       display: inline-block;
+      max-width: 100%;
       background: var(--cyan);
       color: #000000;
       font-weight: 700;
@@ -438,7 +439,7 @@
     /* Corpo docente */
     .doc-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
       gap: 18px;
     }
     .doc-card {
@@ -449,6 +450,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+      min-width: 0;
       scroll-margin-top: 24px;
     }
     .doc-head { display: flex; gap: 14px; align-items: center; }
@@ -481,8 +483,41 @@
       background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius);
       padding: 28px; text-align: center; color: var(--text-soft);
     }
+    .doc-historico {
+      margin-top: 42px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+    .doc-historico-head {
+      margin-bottom: 18px;
+    }
+    .doc-historico-head h2 {
+      margin: 0 0 6px;
+      font-family: 'Mesmerize', 'Aller', sans-serif;
+      font-size: 1.55rem;
+      color: var(--text);
+    }
+    .doc-historico-head p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+    .doc-vinculo {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .doc-vinculo span {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 999px;
+      padding: 2px 10px;
+    }
     @media (max-width: 480px) {
-      .doc-grid { grid-template-columns: 1fr; }
+      .doc-grid { grid-template-columns: minmax(0, 1fr); }
     }
   </style>
 <!-- BCC-PORTAL-HEAD:START -->
@@ -621,6 +656,14 @@
       <div class="doc-aviso" id="doc-aviso" hidden></div>
     </section>
 
+    <section class="doc-historico" id="doc-historico-sec" aria-label="Histórico de docentes que atuaram no curso" hidden>
+      <div class="doc-historico-head">
+        <h2>Docentes que já atuaram no curso</h2>
+        <p>Registro histórico autorizado por docentes temporários e efetivos que integraram o curso em períodos anteriores.</p>
+      </div>
+      <div class="doc-grid" id="doc-historico-grid"></div>
+    </section>
+
     <footer class="rodape">
       <span>Fonte estruturada: <a href="../data/docentes.json">data/docentes.json</a></span>
       <span>Bacharelado em Ciência da Computação · UNEMAT · Universidade Pública e Gratuita</span>
@@ -636,9 +679,12 @@
       const avisoEl = document.getElementById('doc-aviso');
       const gridEl = document.getElementById('doc-grid');
       const totalEl = document.getElementById('stat-total');
+      const histSecEl = document.getElementById('doc-historico-sec');
+      const histGridEl = document.getElementById('doc-historico-grid');
       if (!fCampus || !fBusca || !gridEl) return;
 
       let cards = [];
+      let histCards = [];
 
       function normalizeText(str) {
         return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -720,6 +766,55 @@
         return card;
       }
 
+      function montarCardHistorico(d) {
+        const card = el('article', 'doc-card');
+        card.id = 'historico-' + d.slug;
+        const titulos = el('div');
+        titulos.appendChild(el('h3', 'doc-nome', d.nome));
+        if (d.titulacao && d.titulacao.rotulo) titulos.appendChild(el('p', 'doc-tit', d.titulacao.rotulo));
+        card.appendChild(titulos);
+
+        const periodo = (d.periodo_inicio || d.periodo_fim)
+          ? (d.periodo_inicio || '?') + ' – ' + (d.periodo_fim || 'encerrado')
+          : '';
+        const rotuloVinc = d.vinculo_rotulo || 'Docente';
+        const badgeTexto = periodo ? (rotuloVinc + ' · ' + periodo) : rotuloVinc;
+        const vinc = el('div', 'doc-vinculo');
+        vinc.appendChild(el('span', '', badgeTexto));
+        card.appendChild(vinc);
+
+        const campus = el('div', 'doc-campus');
+        (d.campus || []).forEach((c) => campus.appendChild(el('span', '', c)));
+        card.appendChild(campus);
+
+        if (seguro(d.lattes, ['https://lattes.cnpq.br/', 'http://lattes.cnpq.br/', 'https://buscatextual.cnpq.br/'])) {
+          const links = el('div', 'doc-links');
+          const a = el('a', '', 'Currículo Lattes');
+          a.href = d.lattes;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          links.appendChild(a);
+          card.appendChild(links);
+        }
+
+        if (d.disciplinas && (d.disciplinas.itens || []).length) {
+          const det = el('details', 'doc-disc');
+          det.appendChild(el('summary', '', 'Disciplinas ministradas (' + d.disciplinas.semestre + ')'));
+          const ul = el('ul');
+          d.disciplinas.itens.forEach((i) => ul.appendChild(el('li', '', i.codigo + ' — ' + i.nome)));
+          det.appendChild(ul);
+          card.appendChild(det);
+        }
+
+        card.dataset.campi = (d.campus || []).join('|');
+        card.dataset.search = normalizeText([
+          d.nome,
+          d.titulacao && d.titulacao.rotulo,
+          badgeTexto,
+        ].join(' '));
+        return card;
+      }
+
       function applyFilters() {
         const campus = fCampus.value;
         const q = normalizeText(fBusca.value.trim());
@@ -731,6 +826,17 @@
           card.style.display = show ? '' : 'none';
           if (show) visible += 1;
         });
+        let histVisible = 0;
+        histCards.forEach((card) => {
+          const okCampus = campus === 'all' || (card.dataset.campi || '').split('|').includes(campus);
+          const okQuery = !q || card.dataset.search.includes(q);
+          const show = okCampus && okQuery;
+          card.style.display = show ? '' : 'none';
+          if (show) histVisible += 1;
+        });
+        if (histSecEl) {
+          histSecEl.hidden = histCards.length === 0 || histVisible === 0;
+        }
         if (!cards.length) return;
         statusEl.textContent = 'Exibindo ' + visible + ' de ' + cards.length + ' docentes';
         avisoEl.hidden = visible !== 0;
@@ -749,9 +855,15 @@
         .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then((dados) => {
           const lista = Array.isArray(dados.docentes) ? dados.docentes : [];
+          const historico = Array.isArray(dados.historico) ? dados.historico : [];
           totalEl.textContent = String(lista.length);
           cards = lista.map(montarCard);
           cards.forEach((c) => gridEl.appendChild(c));
+          histCards = historico.map(montarCardHistorico);
+          if (histGridEl && histSecEl) {
+            histCards.forEach((c) => histGridEl.appendChild(c));
+            histSecEl.hidden = histCards.length === 0;
+          }
           if (!lista.length) {
             statusEl.textContent = 'Nenhum perfil publicado ainda';
             avisoEl.hidden = false;

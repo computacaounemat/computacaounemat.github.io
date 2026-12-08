@@ -62,3 +62,40 @@ test('limites de tamanho valem', () => {
   assert.ok(validateDocentes(snapshot([perfil({ apresentacao: 'x'.repeat(1201) })])).length);
   assert.ok(validateDocentes(snapshot([perfil({ linhas_de_pesquisa: Array.from({ length: 9 }, (_, i) => `l${i}`) })])).length);
 });
+
+test('histórico público aceito sem e-mail/foto e recusa campos sensíveis', () => {
+  const histItem = {
+    slug: 'iza-exemplo',
+    nome: 'Iza Exemplo',
+    campus: ['Alto Araguaia'],
+    titulacao: { nivel: 'mestrado', rotulo: 'Mestrado em Computação — UFN (2022)' },
+    vinculo: 'temporario',
+    vinculo_rotulo: 'Temporário (seletivo)',
+    periodo_inicio: '2025.1',
+    periodo_fim: '2026.2',
+    lattes: null,
+    disciplinas: { semestre: '2026.2', itens: [{ codigo: 'FALECT-CC-021', nome: 'Engenharia de Software I' }] },
+    atualizado_em: '2026-12-07T00:00:00Z',
+  };
+  assert.deepEqual(validateDocentes({
+    atualizado_em: '2026-12-07T00:00:00Z',
+    total: 0,
+    docentes: [],
+    total_historico: 1,
+    historico: [histItem],
+  }), []);
+  assert.ok(validateDocentes({
+    atualizado_em: '2026-12-07T00:00:00Z',
+    total: 0,
+    docentes: [],
+    total_historico: 1,
+    historico: [{ ...histItem, email: 'iza@unemat.br' }],
+  }).length);
+  assert.ok(validateDocentes({
+    atualizado_em: '2026-12-07T00:00:00Z',
+    total: 0,
+    docentes: [],
+    total_historico: 1,
+    historico: [{ ...histItem, foto: 'https://arquivos-sigaa.unemat.br/a.jpg' }],
+  }).length);
+});

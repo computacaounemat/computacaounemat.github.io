@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const siteRoot = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const defaultJson = resolve(siteRoot, 'data/docentes.json');
 
-const TOP_KEYS = new Set(['atualizado_em', 'total', 'docentes']);
+const TOP_KEYS = new Set(['atualizado_em', 'total', 'docentes', 'total_historico', 'historico']);
 const ALLOWED_KEYS = new Set([
   'slug',
   'nome',
@@ -19,6 +19,21 @@ const ALLOWED_KEYS = new Set([
   'disciplinas',
   'atualizado_em',
 ]);
+const HISTORICO_ALLOWED_KEYS = new Set([
+  'slug',
+  'nome',
+  'campus',
+  'titulacao',
+  'vinculo',
+  'vinculo_rotulo',
+  'periodo_inicio',
+  'periodo_fim',
+  'lattes',
+  'disciplinas',
+  'atualizado_em',
+]);
+const VINCULOS = new Set(['efetivo', 'temporario', 'colaborador']);
+const PERIODO = /^\d{4}\.[12]$/;
 
 // Nada disto pode aparecer no snapshot público, mesmo que um dia entre na lista acima por engano.
 const FORBIDDEN_KEYS = new Set([
@@ -105,6 +120,54 @@ function validateDocente(docente, ctx, errors) {
   }
 }
 
+function validateHistorico(item, ctx, errors) {
+  if (!isObject(item)) {
+    errors.push(`${ctx}: registro histórico inválido.`);
+    return;
+  }
+  for (const key of Object.keys(item)) {
+    if (FORBIDDEN_KEYS.has(key) || !HISTORICO_ALLOWED_KEYS.has(key)) {
+      errors.push(`${ctx}: campo não permitido no histórico público: ${key}.`);
+    }
+  }
+  if (typeof item.slug !== 'string' || !SLUG.test(item.slug)) {
+    errors.push(`${ctx}: slug ausente ou inválido.`);
+  }
+  if (typeof item.nome !== 'string' || !item.nome.trim()) {
+    errors.push(`${ctx}: campo obrigatório vazio: nome.`);
+  }
+  if (!Array.isArray(item.campus) || item.campus.length === 0 || item.campus.some((c) => !CAMPI.has(c))) {
+    errors.push(`${ctx}: campus ausente ou fora de Alto Araguaia/Rondonópolis.`);
+  }
+  if (!isObject(item.titulacao) || !(item.titulacao.nivel === null || NIVEIS.has(item.titulacao.nivel))) {
+    errors.push(`${ctx}: titulação ausente ou com nível inválido.`);
+  }
+  if (typeof item.vinculo !== 'string' || !VINCULOS.has(item.vinculo)) {
+    errors.push(`${ctx}: vínculo inválido no histórico.`);
+  }
+  if (typeof item.vinculo_rotulo !== 'string' || !item.vinculo_rotulo.trim()) {
+    errors.push(`${ctx}: rótulo de vínculo ausente no histórico.`);
+  }
+  for (const campo of ['periodo_inicio', 'periodo_fim']) {
+    if (item[campo] != null && !(typeof item[campo] === 'string' && PERIODO.test(item[campo]))) {
+      errors.push(`${ctx}: ${campo} inválido (use AAAA.1 ou AAAA.2).`);
+    }
+  }
+  if (item.lattes != null && !(typeof item.lattes === 'string' && LATTES.test(item.lattes))) {
+    errors.push(`${ctx}: endereço do Lattes inválido.`);
+  }
+  if (item.disciplinas !== undefined) {
+    const disc = item.disciplinas;
+    const itensOk = isObject(disc) && Array.isArray(disc.itens) && disc.itens.every(
+      (i) => isObject(i) && typeof i.codigo === 'string' && typeof i.nome === 'string'
+        && Object.keys(i).every((k) => k === 'codigo' || k === 'nome'),
+    );
+    if (!itensOk || typeof disc.semestre !== 'string') {
+      errors.push(`${ctx}: disciplinas inválidas (somente código e nome).`);
+    }
+  }
+}
+
 export function validateDocentes(payload) {
   const errors = [];
   if (!isObject(payload)) {
@@ -131,6 +194,24 @@ export function validateDocentes(payload) {
       slugs.add(docente.slug);
     }
   });
+  if (payload.historico !== undefined) {
+    if (!Array.isArray(payload.historico)) {
+      errors.push('Campo "historico" inválido no snapshot do corpo docente.');
+      return errors;
+    }
+    if (typeof payload.total_historico !== 'number' || payload.total_historico !== payload.historico.length) {
+      errors.push(`Campo "total_historico" (${payload.total_historico}) diverge da quantidade de perfis históricos (${payload.historico.length}).`);
+    }
+    payload.historico.forEach((item, i) => {
+      validateHistorico(item, `historico[${i}]`, errors);
+      if (isObject(item) && typeof item.slug === 'string') {
+        if (slugs.has(item.slug)) errors.push(`historico[${i}]: slug duplicado (${item.slug}).`);
+        slugs.add(item.slug);
+      }
+    });
+  } else if (payload.total_historico !== undefined) {
+    errors.push('Campo "total_historico" sem lista "historico".');
+  }
   return errors;
 }
 
