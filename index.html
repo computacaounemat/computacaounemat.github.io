@@ -345,19 +345,39 @@ html, body {
   .bcc-home-veil {
     grid-template-rows: auto auto auto auto;
     gap: 8px;
-    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    /* folga para os botões flutuantes (busca e assistente) não cobrirem os atalhos */
+    padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px));
   }
   .bcc-home-hero {
-    padding: 16px 0 8px;
+    padding: 12px 0 4px;
+  }
+  .bcc-home-lead {
+    margin-bottom: 18px;
   }
   .bcc-home-actions {
-    flex-direction: column;
-    align-items: stretch;
+    gap: 8px;
   }
-  .bcc-home-cta,
-  .bcc-home-sec {
-    width: 100%;
+  .bcc-home-cta {
+    flex: 1 1 100%;
     min-height: 46px;
+  }
+  .bcc-home-sec {
+    flex: 1 1 calc(50% - 4px);
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 0.84rem;
+    text-align: center;
+  }
+  .bcc-home-impact {
+    margin-top: 14px;
+  }
+  .bcc-impact-pill {
+    font-size: 0.72rem;
+  }
+  .bcc-home-strip a {
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
   }
   .bcc-mobile-globe-spacer {
     display: block;
@@ -458,7 +478,7 @@ html, body {
     const rect = stage.getBoundingClientRect();
     w = Math.max(320, Math.round(rect.width));
     h = Math.max(360, Math.round(rect.height));
-    dpr = Math.min(window.devicePixelRatio || 1, w < 768 ? 1.25 : 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
     [flowCanvas, globeCanvas].forEach((c) => {
       c.width = w * dpr;
       c.height = h * dpr;
