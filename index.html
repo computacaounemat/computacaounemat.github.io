@@ -301,6 +301,9 @@ html, body {
   flex-shrink: 0;
   box-shadow: 0 0 0 3px rgba(141, 198, 63, 0.22);
 }
+.bcc-home-mural-live[hidden] {
+  display: none;
+}
 .bcc-home-mural-live a {
   color: #7dd3fc;
   text-decoration: none;
@@ -381,14 +384,40 @@ html, body {
   }
   .bcc-mobile-globe-spacer {
     display: block;
-    height: 290px;
+    height: min(86vw, 330px);
+    min-height: 270px;
   }
   .bcc-home-strip {
-    gap: 8px 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding-top: 16px;
+  }
+  .bcc-home-strip a {
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 10px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.72);
+  }
+  .bcc-home-mural-live,
+  .bcc-home-date {
+    grid-column: 1 / -1;
+  }
+  .bcc-home-mural-live a {
+    justify-content: flex-start;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none;
   }
   .bcc-home-date {
     margin-left: 0;
     width: 100%;
+    text-align: center;
+    padding-top: 4px;
   }
 }
 </style>
@@ -703,6 +732,7 @@ html, body {
       const sr = mobileSpacer.getBoundingClientRect();
       const st = stage.getBoundingClientRect();
       cy = (sr.top - st.top) + sr.height * 0.5;
+      return { cx: w * 0.5, cy, rad: Math.min(w * 0.36, sr.height / 2 / 1.12, 150) };
     }
     return { cx: w * 0.5, cy, rad: Math.min(w * 0.36, 132) };
   }
