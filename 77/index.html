@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selo 77 — UNEMAT 77º em Computação no Brasil (RUF 2026)</title>
+  <link rel="icon" type="image/svg+xml" href="../marca/arquivos/logo_bcc_vertical.svg">
+  <link rel="canonical" href="https://computacaounemat.github.io/77/">
+  <meta name="description" content="Aplique o Selo 77 na sua foto de perfil em segundos. UNEMAT: 77º em Computação no Brasil no RUF 2026 — conquista coletiva dos 6 câmpus.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Ciência da Computação — UNEMAT">
+  <meta property="og:title" content="Selo 77 — UNEMAT 77º em Computação no Brasil">
+  <meta property="og:description" content="Coloque o Selo 77 na sua foto de perfil em segundos, sem cadastro e com total privacidade no seu aparelho.">
+  <meta property="og:url" content="https://computacaounemat.github.io/77/">
+  <meta property="og:image" content="https://computacaounemat.github.io/selo77/assets/og-selo77.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Selo 77 — UNEMAT 77º em Computação no Brasil no RUF 2026.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Selo 77 — UNEMAT 77º em Computação no Brasil">
+  <meta name="twitter:description" content="Coloque o Selo 77 na sua foto de perfil em segundos, sem cadastro.">
+  <meta name="twitter:image" content="https://computacaounemat.github.io/selo77/assets/og-selo77.png">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YKYPX7JBTP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YKYPX7JBTP');
+  </script>
+  <style>
+    @font-face {
+      font-family: 'Aller';
+      src: url('../selo77/assets/fonts/Aller_Std_Rg.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Aller';
+      src: url('../selo77/assets/fonts/Aller_Std_Bd.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Mesmerize';
+      src: url('../assets/fonts/mesmerize/mesmerize-bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --preto: #000000;
+      --ciano: #009EE0;
+      --verde: #8DC63F;
+      --branco: #FFFFFF;
+      --bg: #070B10;
+      --superficie: #0E141B;
+      --superficie-2: #16202B;
+      --borda: #263545;
+      --texto: #FFFFFF;
+      --texto-suave: #C8D6E5;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: radial-gradient(circle at top, #102030 0%, var(--bg) 55%);
+      color: var(--texto);
+      font-family: 'Aller', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 14px 32px;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    label:focus-visible {
+      outline: 3px solid var(--verde);
+      outline-offset: 2px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--superficie);
+      border: 1px solid var(--borda);
+      border-radius: 22px;
+      padding: 20px 18px 18px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    .topo {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(141, 198, 63, 0.14);
+      border: 1px solid rgba(141, 198, 63, 0.55);
+      color: var(--verde);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.02em;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-family: 'Mesmerize', 'Aller', sans-serif;
+      font-size: 1.5rem;
+      line-height: 1.15;
+      color: var(--branco);
+    }
+
+    .subtitulo {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--texto-suave);
+    }
+
+    .palco {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 16px 0 12px;
+      padding: 8px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--borda);
+      border-radius: var(--radius);
+    }
+
+    #canvasPrevia {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 50%;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    #canvasPrevia.com-foto {
+      cursor: grab;
+    }
+
+    #canvasPrevia.com-foto:active {
+      cursor: grabbing;
+    }
+
+    .sr-only-file {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .acoes-principais {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active:not([aria-disabled="true"]) {
+      transform: scale(0.985);
+    }
+
+    .btn-primario {
+      background: var(--ciano);
+      color: var(--preto);
+    }
+
+    .btn-primario:hover {
+      background: #1cb2f2;
+    }
+
+    .btn-verde {
+      background: var(--verde);
+      color: var(--preto);
+    }
+
+    .btn-verde:hover:not([aria-disabled="true"]) {
+      background: #9fd850;
+    }
+
+    .btn-secundario {
+      background: var(--superficie-2);
+      color: var(--branco);
+      border-color: var(--borda);
+      min-height: 40px;
+      font-size: 0.88rem;
+      padding: 8px 12px;
+    }
+
+    .btn-secundario:hover {
+      border-color: var(--ciano);
+    }
+
+    .btn[aria-disabled="true"] {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .ajustes {
+      background: var(--superficie-2);
+      border: 1px solid var(--borda);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .ajustes[hidden] {
+      display: none;
+    }
+
+    .zoom-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .zoom-row label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--texto-suave);
+      white-space: nowrap;
+    }
+
+    .zoom-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--ciano);
+      height: 28px;
+    }
+
+    .zoom-val {
+      font-size: 0.82rem;
+      color: var(--texto-suave);
+      min-width: 40px;
+      text-align: right;
+    }
+
+    .ajustes-botoes {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ajustes-botoes .btn {
+      flex: 1 1 110px;
+    }
+
+    .tema-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 6px 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+      font-size: 0.84rem;
+      color: var(--texto-suave);
+    }
+
+    .tema-pilulas {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .pilula {
+      background: transparent;
+      color: var(--texto-suave);
+      border: 1px solid var(--borda);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pilula[aria-pressed="true"] {
+      background: var(--branco);
+      color: var(--preto);
+      border-color: var(--branco);
+    }
+
+    .status {
+      font-size: 0.86rem;
+      color: var(--texto-suave);
+      text-align: center;
+      margin: 4px 0 10px;
+      min-height: 1.3em;
+    }
+
+    .status.erro {
+      color: #ff8a8a;
+      font-weight: 700;
+    }
+
+    .ios-box {
+      margin-top: 10px;
+      background: var(--preto);
+      border: 2px solid var(--ciano);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .ios-box[hidden] {
+      display: none;
+    }
+
+    .ios-box img {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      border-radius: 50%;
+      display: block;
+      margin: 0 auto 8px;
+    }
+
+    .ios-box p {
+      margin: 4px 0 8px;
+      font-size: 0.86rem;
+      color: var(--branco);
+    }
+
+    .privacidade {
+      margin: 12px 0 0;
+      font-size: 0.78rem;
+      color: #9EB3C8;
+      text-align: center;
+    }
+
+    .rodape {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--texto-suave);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .rodape a {
+      color: var(--ciano);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .rodape a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header class="topo">
+      <span class="badge">RUF 2026 · 6 Câmpus da UNEMAT</span>
+      <h1>Selo 77 — Foto de Perfil</h1>
+      <p class="subtitulo">77º em Computação no Brasil. Escolha sua foto e salve em segundos.</p>
+    </header>
+
+    <div class="palco">
+      <canvas
+        id="canvasPrevia"
+        role="img"
+        aria-label="Prévia do Selo 77 da UNEMAT em Computação (RUF 2026). Toque para escolher sua foto.">
+      </canvas>
+    </div>
+
+    <div id="status" class="status" role="status" aria-live="polite">
+      Preparando o Selo 77...
+    </div>
+
+    <div id="blocoAjustes" class="ajustes" hidden>
+      <div class="zoom-row">
+        <label for="controleZoom">Zoom</label>
+        <input id="controleZoom" type="range" min="0.5" max="2.6" step="0.01" value="1">
+        <span id="valorZoom" class="zoom-val">100%</span>
+      </div>
+      <div class="ajustes-botoes">
+        <button type="button" id="btnInteira" class="btn btn-secundario">Ajustar foto inteira</button>
+        <button type="button" id="btnCentralizar" class="btn btn-secundario">Centralizar</button>
+      </div>
+    </div>
+
+    <div class="tema-toggle" aria-label="Cor do aro do selo">
+      <span>Cor do aro:</span>
+      <div class="tema-pilulas" role="group" aria-label="Estilo do aro">
+        <button type="button" class="pilula" id="btnClaro" aria-pressed="true">Claro</button>
+        <button type="button" class="pilula" id="btnEscuro" aria-pressed="false">Escuro</button>
+      </div>
+    </div>
+
+    <div class="acoes-principais">
+      <input id="inputFoto" class="sr-only-file" type="file" accept="image/jpeg,image/png,image/webp,image/*">
+      <label for="inputFoto" id="btnEscolher" class="btn btn-primario">Escolher foto</label>
+      <a id="linkSalvar" class="btn btn-verde" href="#linkSalvar" download="selo-77-unemat.png" aria-disabled="true">
+        Salvar foto com o Selo 77
+      </a>
+    </div>
+
+    <div id="iosBox" class="ios-box" hidden>
+      <img id="imgPronta" alt="Sua foto pronta com o Selo 77 da UNEMAT">
+      <p><strong>No celular (iPhone/Android):</strong> toque e segure a imagem acima para salvar em Fotos.</p>
+      <a id="linkNovaAba" class="btn btn-secundario" href="#linkNovaAba" target="_blank" rel="noopener">
+        Abrir imagem em nova aba
+      </a>
+    </div>
+
+    <p class="privacidade">
+      Privacidade total: sua foto é montada só no seu aparelho, sem envio a servidores e sem cadastro.
+    </p>
+  </main>
+
+  <footer class="rodape">
+    <a href="../selo77/">Estúdio completo (Feed e Stories) →</a>
+    <a href="../">Portal Computação UNEMAT</a>
+  </footer>
+
+  <script>
+    (() => {
+      const PALETA = {
+        preto: "#000000",
+        ciano: "#009EE0",
+        verde: "#8DC63F",
+        branco: "#FFFFFF"
+      };
+
+      const TAM = 1080;
+      const RECORTE = { x: 158, y: 158, w: 764, h: 764, cx: 540, cy: 540, r: 382 };
+      const TEXTO_INFERIOR = "77º · BRASIL · RUF 2026";
+
+      const state = {
+        tema: "claro",
+        zoom: 1,
+        offsetX: 0,
+        offsetY: 0,
+        foto: null,
+        fontesProntas: false,
+        urlPNG: null,
+        blobPNG: null
+      };
+
+      const el = {
+        canvas: document.getElementById("canvasPrevia"),
+        status: document.getElementById("status"),
+        inputFoto: document.getElementById("inputFoto"),
+        btnEscolher: document.getElementById("btnEscolher"),
+        linkSalvar: document.getElementById("linkSalvar"),
+        blocoAjustes: document.getElementById("blocoAjustes"),
+        controleZoom: document.getElementById("controleZoom"),
+        valorZoom: document.getElementById("valorZoom"),
+        btnInteira: document.getElementById("btnInteira"),
+        btnCentralizar: document.getElementById("btnCentralizar"),
+        btnClaro: document.getElementById("btnClaro"),
+        btnEscuro: document.getElementById("btnEscuro"),
+        iosBox: document.getElementById("iosBox"),
+        imgPronta: document.getElementById("imgPronta"),
+        linkNovaAba: document.getElementById("linkNovaAba")
+      };
+
+      const canvasExp = document.createElement("canvas");
+      canvasExp.width = TAM;
+      canvasExp.height = TAM;
+
+      let cargaSeq = 0;
+      let expSeq = 0;
+      let rafId = 0;
+      let timerExp = 0;
+      let gesto = null;
+
+      const limitar = (v, min, max) => Math.max(min, Math.min(max, v));
+
+      function detectarSafariOuIOS() {
+        const ua = navigator.userAgent;
+        const ios = /iPad|iPhone|iPod/.test(ua) ||
+          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        const safari = /Safari/.test(ua) &&
+          !/Chrome|Chromium|CriOS|Edg|OPR|Android/.test(ua);
+        return ios || safari || !("download" in HTMLAnchorElement.prototype);
+      }
+
+      function definirStatus(texto, erro) {
+        el.status.textContent = texto;
+        el.status.classList.toggle("erro", Boolean(erro));
+      }
+
+      function geometriaFoto(foto) {
+        const escalaCover = Math.max(RECORTE.w / foto.width, RECORTE.h / foto.height);
+        const escala = escalaCover * state.zoom;
+        const w = foto.width * escala;
+        const h = foto.height * escala;
+        const limiteX = Math.max(Math.abs(w - RECORTE.w) / 2, RECORTE.w * 0.35);
+        const limiteY = Math.max(Math.abs(h - RECORTE.h) / 2, RECORTE.h * 0.35);
+        return {
+          w,
+          h,
+          limiteX,
+          limiteY,
+          x: RECORTE.x + (RECORTE.w - w) / 2 + state.offsetX * limiteX,
+          y: RECORTE.y + (RECORTE.h - h) / 2 + state.offsetY * limiteY
+        };
+      }
+
+      function desenharTextoNoArco(ctx, texto, cx, cy, raio, anguloCentro, espacamento, sentidoInferior) {
+        const chars = Array.from(texto);
+        const widths = chars.map(ch => ctx.measureText(ch).width + espacamento);
+        const totalW = widths.reduce((acc, v) => acc + v, 0) - (chars.length ? espacamento : 0);
+        const totalAngle = totalW / raio;
+        let anguloAtual = sentidoInferior
+          ? anguloCentro + totalAngle / 2
+          : anguloCentro - totalAngle / 2;
+
+        ctx.save();
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        chars.forEach(ch => {
+          const glyphW = ctx.measureText(ch).width;
+          const passoMeio = glyphW / 2;
+          const a = sentidoInferior
+            ? anguloAtual - passoMeio / raio
+            : anguloAtual + passoMeio / raio;
+
+          ctx.save();
+          ctx.translate(cx + Math.cos(a) * raio, cy + Math.sin(a) * raio);
+          ctx.rotate(sentidoInferior ? a - Math.PI / 2 : a + Math.PI / 2);
+          ctx.fillText(ch, 0, 0);
+          ctx.restore();
+
+          anguloAtual += (sentidoInferior ? -1 : 1) * ((glyphW + espacamento) / raio);
+        });
+        ctx.restore();
+      }
+
+      function larguraAngularArco(ctx, texto, raio, espacamento) {
+        const chars = Array.from(texto);
+        const total = chars.reduce((acc, ch) => acc + ctx.measureText(ch).width + espacamento, 0) - (chars.length ? espacamento : 0);
+        return total / raio;
+      }
+
+      function desenharSelo(ctx) {
+        const cx = TAM / 2;
+        const cy = TAM / 2;
+        const rExt = 532;
+        const isDark = state.tema === "dark";
+
+        ctx.clearRect(0, 0, TAM, TAM);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, rExt, 0, Math.PI * 2);
+        ctx.clip();
+
+        ctx.fillStyle = isDark ? PALETA.preto : PALETA.branco;
+        ctx.fillRect(0, 0, TAM, TAM);
+
+        // Foto ou placeholder no círculo interno
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(RECORTE.cx, RECORTE.cy, RECORTE.r, 0, Math.PI * 2);
+        ctx.clip();
+
+        if (state.foto) {
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
+          const g = geometriaFoto(state.foto);
+          const mostraFundo =
+            g.x > RECORTE.x + 0.5 ||
+            g.y > RECORTE.y + 0.5 ||
+            g.x + g.w < RECORTE.x + RECORTE.w - 0.5 ||
+            g.y + g.h < RECORTE.y + RECORTE.h - 0.5;
+          if (mostraFundo) {
+            const escFundo = Math.max(RECORTE.w / state.foto.width, RECORTE.h / state.foto.height) * 1.08;
+            const fw = state.foto.width * escFundo;
+            const fh = state.foto.height * escFundo;
+            const fx = RECORTE.x + (RECORTE.w - fw) / 2;
+            const fy = RECORTE.y + (RECORTE.h - fh) / 2;
+            ctx.save();
+            if ("filter" in ctx) ctx.filter = "blur(22px) saturate(1.12)";
+            ctx.drawImage(state.foto.source, fx, fy, fw, fh);
+            ctx.restore();
+            ctx.fillStyle = isDark ? "rgba(6, 13, 22, 0.48)" : "rgba(255, 255, 255, 0.36)";
+            ctx.fillRect(RECORTE.x, RECORTE.y, RECORTE.w, RECORTE.h);
+          }
+          ctx.drawImage(state.foto.source, g.x, g.y, g.w, g.h);
+        } else {
+          const grad = ctx.createLinearGradient(RECORTE.x, RECORTE.y, RECORTE.x + RECORTE.w, RECORTE.y + RECORTE.h);
+          grad.addColorStop(0, isDark ? "#0D1B2A" : "#E8F6FD");
+          grad.addColorStop(1, isDark ? "#13293D" : "#EEF7E2");
+          ctx.fillStyle = grad;
+          ctx.fillRect(RECORTE.x, RECORTE.y, RECORTE.w, RECORTE.h);
+
+          const pcx = RECORTE.cx;
+          const pcy = RECORTE.y + RECORTE.h * 0.39;
+          const esc = RECORTE.w / 520;
+          ctx.fillStyle = isDark ? "rgba(0, 158, 224, 0.26)" : "rgba(0, 158, 224, 0.22)";
+          ctx.beginPath();
+          ctx.arc(pcx, pcy - 58 * esc, 66 * esc, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.ellipse(pcx, pcy + 88 * esc, 122 * esc, 74 * esc, 0, Math.PI, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = isDark ? PALETA.branco : PALETA.preto;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.font = `700 ${Math.round(34 * esc)}px "Aller", sans-serif`;
+          ctx.fillText("SUA FOTO AQUI", pcx, pcy + 108 * esc);
+          ctx.font = `400 ${Math.round(26 * esc)}px "Aller", sans-serif`;
+          ctx.fillText("Toque para escolher", pcx, pcy + 148 * esc);
+        }
+        ctx.restore();
+
+        // Anel duplo institucional (verde interno + ciano externo)
+        ctx.beginPath();
+        ctx.arc(cx, cy, RECORTE.r + 5, 0, Math.PI * 2);
+        ctx.lineWidth = 10;
+        ctx.strokeStyle = PALETA.verde;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, rExt - 7, 0, Math.PI * 2);
+        ctx.lineWidth = 14;
+        ctx.strokeStyle = PALETA.ciano;
+        ctx.stroke();
+
+        // Pontos verdes laterais
+        for (const aMark of [0, Math.PI]) {
+          const mx = cx + Math.cos(aMark) * 458;
+          const my = cy + Math.sin(aMark) * 458;
+          ctx.beginPath();
+          ctx.arc(mx, my, 9, 0, Math.PI * 2);
+          ctx.fillStyle = PALETA.verde;
+          ctx.fill();
+        }
+
+        // Arco superior: UNEMAT • COMPUTAÇÃO
+        ctx.font = '700 94px "Aller", sans-serif';
+        if (isDark) {
+          const wU = larguraAngularArco(ctx, "UNEMAT", 459, 4);
+          const wC = larguraAngularArco(ctx, "COMPUTAÇÃO", 459, 4);
+          const vao = 0.35;
+          const ini = -Math.PI / 2 - (wU + vao + wC) / 2;
+          ctx.fillStyle = PALETA.branco;
+          desenharTextoNoArco(ctx, "UNEMAT", cx, cy, 459, ini + wU / 2, 4, false);
+          ctx.fillStyle = PALETA.verde;
+          desenharTextoNoArco(ctx, "•", cx, cy, 459, ini + wU + vao / 2, 0, false);
+          desenharTextoNoArco(ctx, "COMPUTAÇÃO", cx, cy, 459, ini + wU + vao + wC / 2, 4, false);
+        } else {
+          ctx.fillStyle = PALETA.preto;
+          desenharTextoNoArco(ctx, "UNEMAT  •  COMPUTAÇÃO", cx, cy, 459, -Math.PI / 2, 5, false);
+        }
+
+        // Arco inferior: 77º · BRASIL · RUF 2026
+        ctx.fillStyle = isDark ? PALETA.branco : PALETA.preto;
+        ctx.font = '700 54px "Aller", sans-serif';
+        const larg54 = larguraAngularArco(ctx, TEXTO_INFERIOR, 459, 3);
+        const tamBaixo = Math.min(76, Math.floor(54 * (140 * Math.PI / 180) / larg54));
+        ctx.font = `700 ${tamBaixo}px "Aller", sans-serif`;
+        desenharTextoNoArco(ctx, TEXTO_INFERIOR, cx, cy, 459, Math.PI / 2, 3, true);
+
+        ctx.restore();
+      }
+
+      function desenharPreviaAgora() {
+        const palcoW = el.canvas.parentElement.clientWidth - 20;
+        const larguraCSS = Math.max(220, Math.min(palcoW > 0 ? palcoW : 320, 320));
+        const dpr = Math.min(window.devicePixelRatio || 1, 3);
+        el.canvas.style.width = `${larguraCSS}px`;
+        el.canvas.style.height = `${larguraCSS}px`;
+        el.canvas.width = Math.round(larguraCSS * dpr);
+        el.canvas.height = Math.round(larguraCSS * dpr);
+        const ctx = el.canvas.getContext("2d");
+        ctx.setTransform(el.canvas.width / TAM, 0, 0, el.canvas.height / TAM, 0, 0);
+        if (state.fontesProntas) {
+          desenharSelo(ctx);
+        }
+      }
+
+      function solicitarPrevia() {
+        if (rafId) return;
+        rafId = requestAnimationFrame(() => {
+          rafId = 0;
+          desenharPreviaAgora();
+        });
+      }
+
+      function gerarPNG() {
+        return new Promise((resolve, reject) => {
+          try {
+            canvasExp.toBlob(
+              blob => blob ? resolve(blob) : reject(new Error("Não foi possível gerar a imagem.")),
+              "image/png"
+            );
+          } catch (erro) {
+            reject(erro);
+          }
+        });
+      }
+
+      async function atualizarExportacao() {
+        if (!state.fontesProntas || !state.foto) {
+          el.linkSalvar.setAttribute("aria-disabled", "true");
+          el.iosBox.hidden = true;
+          return;
+        }
+        const seq = ++expSeq;
+        const ctx = canvasExp.getContext("2d");
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        desenharSelo(ctx);
+
+        try {
+          const blob = await gerarPNG();
+          if (seq !== expSeq) return;
+          const novaURL = URL.createObjectURL(blob);
+          if (state.urlPNG) URL.revokeObjectURL(state.urlPNG);
+          state.urlPNG = novaURL;
+          state.blobPNG = blob;
+
+          el.linkSalvar.href = novaURL;
+          el.linkSalvar.download = `selo-77-unemat-${state.tema}.png`;
+          el.linkSalvar.removeAttribute("aria-disabled");
+
+          el.imgPronta.src = novaURL;
+          el.linkNovaAba.href = novaURL;
+          if (detectarSafariOuIOS()) {
+            el.iosBox.hidden = false;
+          }
+        } catch (erro) {
+          if (seq !== expSeq) return;
+          definirStatus(erro.message || "Erro ao preparar a imagem.", true);
+        }
+      }
+
+      function agendarExportacao() {
+        clearTimeout(timerExp);
+        timerExp = setTimeout(atualizarExportacao, 140);
+      }
+
+      function sincronizarZoom() {
+        el.controleZoom.value = String(state.zoom);
+        el.valorZoom.textContent = `${Math.round(state.zoom * 100)}%`;
+      }
+
+      async function abrirFoto(file) {
+        const seq = ++cargaSeq;
+        if (!file) return;
+        if (file.size > 30 * 1024 * 1024) {
+          throw new Error("A imagem passa de 30 MB. Escolha uma foto menor.");
+        }
+
+        let novaFoto = null;
+        if ("createImageBitmap" in window) {
+          try {
+            const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+            novaFoto = {
+              source: bitmap,
+              width: bitmap.width,
+              height: bitmap.height,
+              liberar: () => bitmap.close()
+            };
+          } catch {
+            // fallback via Image
+          }
+        }
+
+        if (!novaFoto) {
+          const url = URL.createObjectURL(file);
+          try {
+            const img = new Image();
+            img.src = url;
+            await img.decode();
+            novaFoto = {
+              source: img,
+              width: img.naturalWidth,
+              height: img.naturalHeight,
+              liberar: () => URL.revokeObjectURL(url)
+            };
+          } catch {
+            URL.revokeObjectURL(url);
+            throw new Error("Não foi possível abrir esta foto. Tente JPG ou PNG.");
+          }
+        }
+
+        if (seq !== cargaSeq) {
+          novaFoto.liberar();
+          return;
+        }
+
+        if (state.foto) state.foto.liberar();
+        state.foto = novaFoto;
+        state.zoom = 1;
+        state.offsetX = 0;
+        state.offsetY = 0;
+        sincronizarZoom();
+
+        el.canvas.classList.add("com-foto");
+        el.blocoAjustes.hidden = false;
+        el.btnEscolher.textContent = "Trocar foto";
+        definirStatus("Arraste a foto para ajustar ou toque em Salvar.", false);
+        solicitarPrevia();
+        agendarExportacao();
+      }
+
+      // Eventos
+      el.inputFoto.addEventListener("change", async () => {
+        const file = el.inputFoto.files && el.inputFoto.files[0];
+        if (!file) return;
+        try {
+          definirStatus("Carregando sua foto...", false);
+          await abrirFoto(file);
+        } catch (erro) {
+          definirStatus(erro.message || "Falha ao abrir a foto.", true);
+        } finally {
+          el.inputFoto.value = "";
+        }
+      });
+
+      el.controleZoom.addEventListener("input", () => {
+        state.zoom = parseFloat(el.controleZoom.value);
+        sincronizarZoom();
+        solicitarPrevia();
+        agendarExportacao();
+      });
+
+      el.btnInteira.addEventListener("click", () => {
+        if (!state.foto) return;
+        const escalaCover = Math.max(RECORTE.w / state.foto.width, RECORTE.h / state.foto.height);
+        const escalaContain = Math.min(RECORTE.w / state.foto.width, RECORTE.h / state.foto.height);
+        state.zoom = limitar(escalaContain / escalaCover, 0.5, 2.6);
+        state.offsetX = 0;
+        state.offsetY = 0;
+        sincronizarZoom();
+        solicitarPrevia();
+        agendarExportacao();
+      });
+
+      el.btnCentralizar.addEventListener("click", () => {
+        state.zoom = 1;
+        state.offsetX = 0;
+        state.offsetY = 0;
+        sincronizarZoom();
+        solicitarPrevia();
+        agendarExportacao();
+      });
+
+      function definirTema(tema) {
+        state.tema = tema;
+        el.btnClaro.setAttribute("aria-pressed", String(tema === "claro"));
+        el.btnEscuro.setAttribute("aria-pressed", String(tema === "dark"));
+        solicitarPrevia();
+        agendarExportacao();
+      }
+
+      el.btnClaro.addEventListener("click", () => definirTema("claro"));
+      el.btnEscuro.addEventListener("click", () => definirTema("dark"));
+
+      el.linkSalvar.addEventListener("click", e => {
+        if (el.linkSalvar.getAttribute("aria-disabled") === "true") {
+          e.preventDefault();
+          return;
+        }
+        el.iosBox.hidden = false;
+      });
+
+      // Toque no canvas sem foto abre a galeria; com foto permite arrastar
+      el.canvas.addEventListener("click", () => {
+        if (!state.foto) {
+          el.inputFoto.click();
+        }
+      });
+
+      el.canvas.addEventListener("pointerdown", e => {
+        if (!state.foto || !e.isPrimary || (e.pointerType === "mouse" && e.button !== 0)) return;
+        const g = geometriaFoto(state.foto);
+        gesto = { id: e.pointerId, x: e.clientX, y: e.clientY, ox: state.offsetX, oy: state.offsetY, g };
+        el.canvas.setPointerCapture(e.pointerId);
+      });
+
+      el.canvas.addEventListener("pointermove", e => {
+        if (!gesto || gesto.id !== e.pointerId) return;
+        const rect = el.canvas.getBoundingClientRect();
+        const dx = ((e.clientX - gesto.x) * TAM) / rect.width;
+        const dy = ((e.clientY - gesto.y) * TAM) / rect.height;
+        state.offsetX = gesto.g.limiteX ? limitar(gesto.ox + dx / gesto.g.limiteX, -1, 1) : 0;
+        state.offsetY = gesto.g.limiteY ? limitar(gesto.oy + dy / gesto.g.limiteY, -1, 1) : 0;
+        solicitarPrevia();
+      });
+
+      for (const ev of ["pointerup", "pointercancel", "lostpointercapture"]) {
+        el.canvas.addEventListener(ev, e => {
+          if (gesto && gesto.id === e.pointerId) {
+            gesto = null;
+            agendarExportacao();
+          }
+        });
+      }
+
+      if ("ResizeObserver" in window) {
+        new ResizeObserver(() => solicitarPrevia()).observe(el.canvas.parentElement);
+      } else {
+        window.addEventListener("resize", solicitarPrevia);
+      }
+
+      window.addEventListener("pagehide", () => {
+        if (state.urlPNG) URL.revokeObjectURL(state.urlPNG);
+        if (state.foto) state.foto.liberar();
+      });
+
+      async function iniciar() {
+        try {
+          await Promise.all([
+            document.fonts.load('400 16px "Aller"'),
+            document.fonts.load('700 16px "Aller"'),
+            document.fonts.load('700 16px "Mesmerize"')
+          ]);
+          await document.fonts.ready;
+          state.fontesProntas = true;
+          definirStatus("Toque em 'Escolher foto' para colocar sua foto no Selo 77.", false);
+          solicitarPrevia();
+        } catch {
+          state.fontesProntas = true;
+          definirStatus("Toque em 'Escolher foto' para começar.", false);
+          solicitarPrevia();
+        }
+      }
+
+      iniciar();
+    })();
+  </script>
+</body>
+</html>
