@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mural do Selo 77 — UNEMAT 77º em Computação no Brasil (RUF 2026)</title>
+  <link rel="icon" type="image/svg+xml" href="../../marca/arquivos/logo_bcc_vertical.svg">
+  <link rel="canonical" href="https://computacaounemat.github.io/77/mural/">
+  <meta name="description" content="Mural Vivo da campanha Selo 77: lideranças, parceiros, docentes, técnicos, egressos e estudantes celebrando o 77º lugar da UNEMAT em Computação no Brasil (RUF 2026).">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Ciência da Computação — UNEMAT">
+  <meta property="og:title" content="Mural do Selo 77 — Quem veste a Computação UNEMAT">
+  <meta property="og:description" content="Veja quem apoia e celebra o 77º lugar da UNEMAT em Computação no Brasil no RUF 2026 — e coloque sua foto também!">
+  <meta property="og:url" content="https://computacaounemat.github.io/77/mural/">
+  <meta property="og:image" content="https://computacaounemat.github.io/selo77/assets/og-selo77.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YKYPX7JBTP"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YKYPX7JBTP');
+  </script>
+  <style>
+    @font-face {
+      font-family: 'Aller';
+      src: url('../../selo77/assets/fonts/Aller_Std_Rg.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Aller';
+      src: url('../../selo77/assets/fonts/Aller_Std_Bd.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Mesmerize';
+      src: url('../../assets/fonts/mesmerize/mesmerize-bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --preto: #000000;
+      --ciano: #009EE0;
+      --verde: #8DC63F;
+      --branco: #FFFFFF;
+      --bg: #070B10;
+      --superficie: #0E141B;
+      --superficie-2: #151F2B;
+      --borda: #263545;
+      --texto: #FFFFFF;
+      --texto-suave: #C8D6E5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: radial-gradient(circle at top, #102438 0%, var(--bg) 52%);
+      color: var(--texto);
+      font-family: 'Aller', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 22px 18px 26px;
+      background: rgba(14, 20, 27, 0.85);
+      border: 1px solid var(--borda);
+      border-radius: 22px;
+      margin-bottom: 28px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(141, 198, 63, 0.14);
+      border: 1px solid rgba(141, 198, 63, 0.55);
+      color: var(--verde);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-family: 'Mesmerize', 'Aller', sans-serif;
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin: 0 auto 18px;
+      max-width: 680px;
+      color: var(--texto-suave);
+      font-size: 1rem;
+    }
+
+    .hero-acoes {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      text-decoration: none;
+      border: 2px solid transparent;
+      transition: transform 0.12s ease;
+    }
+
+    .btn:active { transform: scale(0.985); }
+    .btn-verde { background: var(--verde); color: var(--preto); }
+    .btn-sec { background: var(--superficie-2); color: var(--branco); border-color: var(--borda); }
+    .btn-sec:hover { border-color: var(--ciano); }
+
+    .secao-titulo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 26px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--borda);
+    }
+
+    .secao-titulo h2 {
+      margin: 0;
+      font-family: 'Mesmerize', 'Aller', sans-serif;
+      font-size: 1.35rem;
+      color: var(--branco);
+    }
+
+    .secao-cont {
+      font-size: 0.84rem;
+      color: var(--ciano);
+      font-weight: 700;
+    }
+
+    .grid-liderancas {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-comunidade {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .pessoa-card {
+      background: var(--superficie);
+      border: 1px solid var(--borda);
+      border-radius: 18px;
+      padding: 18px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .pessoa-card:hover {
+      border-color: var(--ciano);
+      transform: translateY(-2px);
+    }
+
+    .pessoa-card.destaque {
+      border-color: rgba(0, 158, 224, 0.5);
+      background: linear-gradient(180deg, rgba(0, 158, 224, 0.1) 0%, var(--superficie) 55%);
+    }
+
+    .selo-img {
+      width: 172px;
+      height: 172px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    .grid-comunidade .selo-img {
+      width: 144px;
+      height: 144px;
+    }
+
+    .pessoa-nome {
+      margin: 2px 0 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--branco);
+    }
+
+    .pessoa-sub {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--ciano);
+      font-weight: 700;
+    }
+
+    .pessoa-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(141, 198, 63, 0.16);
+      color: var(--verde);
+    }
+
+    .pessoa-recado {
+      margin: 4px 0 0;
+      padding: 10px 12px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid var(--verde);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      color: var(--texto-suave);
+      font-style: italic;
+      text-align: left;
+    }
+
+    .estado-box {
+      text-align: center;
+      padding: 36px 18px;
+      background: var(--superficie);
+      border: 1px dashed var(--borda);
+      border-radius: 18px;
+      color: var(--texto-suave);
+    }
+
+    .rodape {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--borda);
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--texto-suave);
+    }
+
+    .rodape a {
+      color: var(--ciano);
+      text-decoration: none;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <span class="badge">RUF 2026 · 77º em Computação no Brasil · 6 Câmpus da UNEMAT</span>
+      <h1>Mural Vivo do Selo 77</h1>
+      <p>
+        Lideranças, parceiros, docentes, técnicos, egressos e estudantes celebrando a conquista coletiva
+        da Computação da UNEMAT — Universidade Pública e Gratuita.
+      </p>
+      <div class="hero-acoes">
+        <a href="../" class="btn btn-verde">Colocar minha foto no Selo 77 →</a>
+        <a href="../../" class="btn btn-sec">Portal Computação UNEMAT</a>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <div id="estado" class="estado-box">Carregando o Mural do Selo 77...</div>
+    </main>
+
+    <footer class="rodape">
+      Coordenação de Ciência da Computação — UNEMAT (Alto Araguaia e Rondonópolis) ·
+      <a href="../">Criar meu Selo 77</a> ·
+      <a href="../../selo77/">Estúdio completo</a>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const API_MURAL = "https://ialxnder.fly.dev/api/selo77/mural";
+      const conteudo = document.getElementById("conteudo");
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderCard(item, destaque) {
+        const sub = [item.cargo, item.instituicao].filter(Boolean).join(" · ") || item.categoria_label;
+        const recado = item.recado
+          ? `<blockquote class="pessoa-recado">“${esc(item.recado)}”</blockquote>`
+          : "";
+        return `
+          <article class="pessoa-card ${destaque ? "destaque" : ""}">
+            <img class="selo-img" src="${esc(item.foto_url)}" alt="Selo 77 de ${esc(item.nome)}" loading="lazy">
+            <h3 class="pessoa-nome">${esc(item.nome)}</h3>
+            <p class="pessoa-sub">${esc(sub)}</p>
+            <span class="pessoa-tag">${esc(item.categoria_label)}</span>
+            ${recado}
+          </article>
+        `;
+      }
+
+      async function carregar() {
+        try {
+          const resp = await fetch(API_MURAL, { headers: { Accept: "application/json" } });
+          if (!resp.ok) throw new Error("Serviço temporariamente indisponível.");
+          const data = await resp.json();
+          const itens = Array.isArray(data.itens) ? data.itens : [];
+
+          if (!itens.length) {
+            conteudo.innerHTML = `
+              <div class="estado-box">
+                <p style="margin:0 0 14px;font-size:1.05rem;color:#fff;"><strong>O Mural do Selo 77 está abrindo agora!</strong></p>
+                <p style="margin:0 0 18px;">Seja uma das primeiras pessoas a colocar sua foto e deixar um recado para a comunidade.</p>
+                <a href="../" class="btn btn-verde">Criar meu Selo 77 agora →</a>
+              </div>
+            `;
+            return;
+          }
+
+          const liderancas = itens.filter(i => i.categoria === "autoridade");
+          const comunidade = itens.filter(i => i.categoria !== "autoridade");
+          let html = "";
+
+          if (liderancas.length) {
+            html += `
+              <section aria-labelledby="tit-liderancas">
+                <div class="secao-titulo">
+                  <h2 id="tit-liderancas">Lideranças &amp; Parceiros Institucionais</h2>
+                  <span class="secao-cont">${liderancas.length} ${liderancas.length === 1 ? "participação" : "participações"}</span>
+                </div>
+                <div class="grid-liderancas">${liderancas.map(i => renderCard(i, true)).join("")}</div>
+              </section>
+            `;
+          }
+
+          if (comunidade.length) {
+            html += `
+              <section aria-labelledby="tit-comunidade">
+                <div class="secao-titulo">
+                  <h2 id="tit-comunidade">Comunidade Computação UNEMAT</h2>
+                  <span class="secao-cont">${comunidade.length} ${comunidade.length === 1 ? "participação" : "participações"}</span>
+                </div>
+                <div class="grid-comunidade">${comunidade.map(i => renderCard(i, false)).join("")}</div>
+              </section>
+            `;
+          }
+
+          conteudo.innerHTML = html;
+        } catch (err) {
+          conteudo.innerHTML = `
+            <div class="estado-box">
+              <p style="margin:0 0 12px;">Não foi possível carregar o Mural neste instante.</p>
+              <a href="../" class="btn btn-verde">Criar meu Selo 77 →</a>
+            </div>
+          `;
+        }
+      }
+
+      carregar();
+    })();
+  </script>
+</body>
+</html>

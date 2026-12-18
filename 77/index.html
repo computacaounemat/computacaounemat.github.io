@@ -373,6 +373,129 @@
       text-align: center;
     }
 
+    .mural-optin {
+      margin-top: 14px;
+      background: rgba(0, 158, 224, 0.08);
+      border: 1px solid rgba(0, 158, 224, 0.45);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .mural-optin[hidden] {
+      display: none;
+    }
+
+    .mural-optin summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--branco);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mural-optin summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .mural-optin summary::after {
+      content: "▾";
+      color: var(--ciano);
+      font-size: 1.1rem;
+    }
+
+    .mural-optin[open] summary::after {
+      content: "▴";
+    }
+
+    .mural-form {
+      margin-top: 12px;
+      display: grid;
+      gap: 9px;
+    }
+
+    .mural-form label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--texto-suave);
+      margin-bottom: 3px;
+    }
+
+    .mural-form input[type="text"],
+    .mural-form select,
+    .mural-form textarea {
+      width: 100%;
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--borda);
+      background: var(--superficie);
+      color: var(--branco);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .mural-form textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .mural-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 440px) {
+      .mural-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mural-lgpd {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--texto-suave);
+      line-height: 1.38;
+      cursor: pointer;
+      margin-top: 2px;
+    }
+
+    .mural-lgpd input {
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--verde);
+    }
+
+    .mural-status {
+      font-size: 0.84rem;
+      text-align: center;
+      margin: 4px 0 0;
+      min-height: 1.2em;
+    }
+
+    .mural-status.ok {
+      color: var(--verde);
+      font-weight: 700;
+    }
+
+    .mural-status.erro {
+      color: #ff8a8a;
+      font-weight: 700;
+    }
+
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
     .rodape {
       margin-top: 16px;
       text-align: center;
@@ -451,13 +574,56 @@
       </a>
     </div>
 
+    <details id="blocoMural" class="mural-optin" hidden>
+      <summary>🏅 Quero aparecer no Mural Oficial do Selo 77 (opcional)</summary>
+      <form id="formMural" class="mural-form">
+        <div>
+          <label for="mNome">Seu nome *</label>
+          <input id="mNome" name="nome" type="text" maxlength="80" required placeholder="Ex.: Prof. Dr. Ariel Lopes Torres">
+        </div>
+        <div class="mural-grid-2">
+          <div>
+            <label for="mCargo">Cargo / Função</label>
+            <input id="mCargo" name="cargo" type="text" maxlength="80" placeholder="Ex.: Reitor / Secretário / Docente">
+          </div>
+          <div>
+            <label for="mInstituicao">Instituição / Órgão</label>
+            <input id="mInstituicao" name="instituicao" type="text" maxlength="80" placeholder="Ex.: UNEMAT / SECITECI / FAPEMAT">
+          </div>
+        </div>
+        <div>
+          <label for="mCategoria">Como você participa?</label>
+          <select id="mCategoria" name="categoria">
+            <option value="autoridade">Liderança / Parceiro Institucional</option>
+            <option value="docente">Docente</option>
+            <option value="tecnico">Técnico PTES</option>
+            <option value="egresso">Egresso</option>
+            <option value="estudante">Estudante</option>
+            <option value="comunidade" selected>Comunidade / Apoiador</option>
+          </select>
+        </div>
+        <div>
+          <label for="mRecado">Deixe um recado para a comunidade (opcional)</label>
+          <textarea id="mRecado" name="recado" maxlength="200" placeholder="Ex.: Parabéns pela conquista! Orgulho da Computação UNEMAT."></textarea>
+        </div>
+        <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off">
+        <label class="mural-lgpd">
+          <input id="mLgpd" type="checkbox" name="aceite_lgpd" value="true" required>
+          <span>Autorizo a exibição pública desta foto com o Selo 77, meu nome, cargo/instituição e eventual recado no Mural do Selo 77 e no Telão Digital da Computação — UNEMAT.</span>
+        </label>
+        <button type="submit" id="btnEnviarMural" class="btn btn-primario">Enviar para o Mural Oficial</button>
+        <div id="statusMural" class="mural-status" role="status" aria-live="polite"></div>
+      </form>
+    </details>
+
     <p class="privacidade">
-      Privacidade total: sua foto é montada só no seu aparelho, sem envio a servidores e sem cadastro.
+      Privacidade total: sua foto é montada só no seu aparelho. Só é enviada se você optar acima por participar do Mural.
     </p>
   </main>
 
   <footer class="rodape">
-    <a href="../selo77/">Estúdio completo (Feed e Stories) →</a>
+    <a href="./mural/">Ver Mural do Selo 77 →</a>
+    <a href="../selo77/">Estúdio completo (Feed e Stories)</a>
     <a href="../">Portal Computação UNEMAT</a>
   </footer>
 
@@ -500,8 +666,14 @@
         btnEscuro: document.getElementById("btnEscuro"),
         iosBox: document.getElementById("iosBox"),
         imgPronta: document.getElementById("imgPronta"),
-        linkNovaAba: document.getElementById("linkNovaAba")
+        linkNovaAba: document.getElementById("linkNovaAba"),
+        blocoMural: document.getElementById("blocoMural"),
+        formMural: document.getElementById("formMural"),
+        btnEnviarMural: document.getElementById("btnEnviarMural"),
+        statusMural: document.getElementById("statusMural")
       };
+
+      const API_ENVIAR_MURAL = "https://ialxnder.fly.dev/api/selo77/enviar";
 
       const canvasExp = document.createElement("canvas");
       canvasExp.width = TAM;
@@ -767,6 +939,7 @@
 
           el.imgPronta.src = novaURL;
           el.linkNovaAba.href = novaURL;
+          el.blocoMural.hidden = false;
           if (detectarSafariOuIOS()) {
             el.iosBox.hidden = false;
           }
@@ -905,6 +1078,40 @@
           return;
         }
         el.iosBox.hidden = false;
+      });
+
+      el.formMural.addEventListener("submit", async e => {
+        e.preventDefault();
+        if (!state.blobPNG) {
+          el.statusMural.textContent = "Escolha uma foto primeiro.";
+          el.statusMural.className = "mural-status erro";
+          return;
+        }
+        el.btnEnviarMural.disabled = true;
+        el.btnEnviarMural.textContent = "Enviando...";
+        el.statusMural.textContent = "";
+        el.statusMural.className = "mural-status";
+
+        try {
+          const fd = new FormData(el.formMural);
+          fd.set("aceite_lgpd", document.getElementById("mLgpd").checked ? "true" : "false");
+          fd.append("foto", state.blobPNG, `selo-77-${state.tema}.png`);
+
+          const resp = await fetch(API_ENVIAR_MURAL, { method: "POST", body: fd });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok || !data.ok) {
+            throw new Error(data.detail || "Não foi possível enviar agora. Tente novamente.");
+          }
+          el.statusMural.innerHTML =
+            '✅ Recebido! Sua foto entrou na fila de aprovação da Coordenação. <a href="./mural/" style="color:#009EE0;">Ver Mural →</a>';
+          el.statusMural.className = "mural-status ok";
+          el.btnEnviarMural.textContent = "Enviado com sucesso ✓";
+        } catch (erro) {
+          el.statusMural.textContent = erro.message || "Falha de conexão ao enviar.";
+          el.statusMural.className = "mural-status erro";
+          el.btnEnviarMural.disabled = false;
+          el.btnEnviarMural.textContent = "Enviar para o Mural Oficial";
+        }
       });
 
       // Toque no canvas sem foto abre a galeria; com foto permite arrastar
