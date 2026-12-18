@@ -638,7 +638,6 @@
 
       const TAM = 1080;
       const RECORTE = { x: 158, y: 158, w: 764, h: 764, cx: 540, cy: 540, r: 382 };
-      const TEXTO_INFERIOR = "77º · BRASIL · RUF 2026";
 
       const state = {
         tema: "claro",
@@ -840,16 +839,6 @@
         ctx.strokeStyle = PALETA.ciano;
         ctx.stroke();
 
-        // Pontos verdes laterais
-        for (const aMark of [0, Math.PI]) {
-          const mx = cx + Math.cos(aMark) * 458;
-          const my = cy + Math.sin(aMark) * 458;
-          ctx.beginPath();
-          ctx.arc(mx, my, 9, 0, Math.PI * 2);
-          ctx.fillStyle = PALETA.verde;
-          ctx.fill();
-        }
-
         // Arco superior: UNEMAT • COMPUTAÇÃO
         ctx.font = '700 94px "Aller", sans-serif';
         if (isDark) {
@@ -867,13 +856,41 @@
           desenharTextoNoArco(ctx, "UNEMAT  •  COMPUTAÇÃO", cx, cy, 459, -Math.PI / 2, 5, false);
         }
 
-        // Arco inferior: 77º · BRASIL · RUF 2026
+        // Arco inferior oficial (tríplice conquista): 1º SUL DE MT · 2º MT · 77º BRASIL
+        const itens = [
+          { texto: "1º SUL DE MT", fundo: PALETA.verde, cor: PALETA.preto },
+          { texto: "2º MT", fundo: PALETA.ciano, cor: PALETA.preto },
+          { texto: "77º BRASIL", fundo: isDark ? PALETA.branco : PALETA.preto, cor: isDark ? PALETA.preto : PALETA.branco }
+        ];
+        const esp = 2;
+        const pad = 0.063;
+        const folga = 0.038;
+        ctx.font = '700 66px "Aller", sans-serif';
+        const larguras = itens.map(it => {
+          const cs = Array.from(it.texto);
+          return (cs.reduce((acc, ch) => acc + ctx.measureText(ch).width + esp, 0) - esp) / 459;
+        });
+        const total = larguras.reduce((acc, v) => acc + v + 2 * pad, 0) + folga * (itens.length - 1);
+        let aIni = Math.PI / 2 + total / 2;
+        itens.forEach((it, i) => {
+          const aFim = aIni - (larguras[i] + 2 * pad);
+          ctx.beginPath();
+          ctx.arc(cx, cy, 513, aFim, aIni, false);
+          ctx.arc(cx, cy, 399, aIni, aFim, true);
+          ctx.closePath();
+          ctx.fillStyle = it.fundo;
+          ctx.fill();
+          ctx.fillStyle = it.cor;
+          ctx.font = '700 66px "Aller", sans-serif';
+          desenharTextoNoArco(ctx, it.texto, cx, cy, 456, (aIni + aFim) / 2, esp, true);
+          aIni = aFim - folga;
+        });
+
+        // RUF 2026 nas laterais
         ctx.fillStyle = isDark ? PALETA.branco : PALETA.preto;
-        ctx.font = '700 54px "Aller", sans-serif';
-        const larg54 = larguraAngularArco(ctx, TEXTO_INFERIOR, 459, 3);
-        const tamBaixo = Math.min(76, Math.floor(54 * (140 * Math.PI / 180) / larg54));
-        ctx.font = `700 ${tamBaixo}px "Aller", sans-serif`;
-        desenharTextoNoArco(ctx, TEXTO_INFERIOR, cx, cy, 459, Math.PI / 2, 3, true);
+        ctx.font = '700 56px "Aller", sans-serif';
+        desenharTextoNoArco(ctx, "RUF", cx, cy, 459, Math.PI, 3, false);
+        desenharTextoNoArco(ctx, "2026", cx, cy, 459, 0, 3, false);
 
         ctx.restore();
       }
