@@ -443,6 +443,33 @@
       resize: vertical;
     }
 
+    .sugestoes-recado {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .chip-recado {
+      background: rgba(141, 198, 63, 0.12);
+      border: 1px solid rgba(141, 198, 63, 0.45);
+      color: var(--texto-suave);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      line-height: 1.25;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .chip-recado:hover {
+      background: rgba(141, 198, 63, 0.25);
+      color: var(--branco);
+      border-color: var(--verde);
+    }
+
     .mural-grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -603,8 +630,9 @@
           </select>
         </div>
         <div>
-          <label for="mRecado">Deixe um recado para a comunidade (opcional)</label>
-          <textarea id="mRecado" name="recado" maxlength="200" placeholder="Ex.: Parabéns pela conquista! Orgulho da Computação UNEMAT."></textarea>
+          <label for="mRecado">Deixe um recado para a comunidade (opcional — toque numa sugestão ou escreva o seu)</label>
+          <div id="sugestoesRecado" class="sugestoes-recado" aria-label="Sugestões prontas de recado"></div>
+          <textarea id="mRecado" name="recado" maxlength="200" placeholder="Escreva uma frase curta ou toque em uma sugestão acima..."></textarea>
         </div>
         <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off">
         <label class="mural-lgpd">
@@ -669,10 +697,60 @@
         blocoMural: document.getElementById("blocoMural"),
         formMural: document.getElementById("formMural"),
         btnEnviarMural: document.getElementById("btnEnviarMural"),
-        statusMural: document.getElementById("statusMural")
+        statusMural: document.getElementById("statusMural"),
+        mCategoria: document.getElementById("mCategoria"),
+        mRecado: document.getElementById("mRecado"),
+        sugestoesRecado: document.getElementById("sugestoesRecado")
       };
 
       const API_ENVIAR_MURAL = "https://ialxnder.fly.dev/api/selo77/enviar";
+
+      const SUGESTOES_RECADO = {
+        autoridade: [
+          "Parabéns à Computação da UNEMAT pelo 77º lugar no Brasil! Orgulho da nossa universidade.",
+          "Celebrando o 77º lugar da UNEMAT em Computação no RUF 2026 — que venham novas conquistas!",
+          "Universidade pública, gratuita e de excelência: parabéns a todos que constroem a Computação UNEMAT!"
+        ],
+        docente: [
+          "Orgulho de ensinar e construir a Ciência da Computação da UNEMAT — 77º lugar no Brasil!",
+          "Parabéns aos nossos estudantes, docentes e técnicos por essa conquista histórica no RUF 2026!",
+          "Ensino público, gratuito e de qualidade que transforma Mato Grosso. Rumo ao Top 50!"
+        ],
+        tecnico: [
+          "Orgulho de contribuir todos os dias para a Computação da UNEMAT chegar ao 77º lugar no Brasil!",
+          "Parabéns a toda a comunidade acadêmica por mais essa grande conquista da UNEMAT!"
+        ],
+        egresso: [
+          "Orgulho de ser egresso da Computação UNEMAT! Hoje entre as 77 melhores do Brasil no RUF 2026!",
+          "A base que recebi na Computação da UNEMAT faz diferença até hoje. Parabéns pela conquista!"
+        ],
+        estudante: [
+          "Orgulho de estudar na Computação da UNEMAT — 77º lugar no Brasil no RUF 2026!",
+          "Universidade pública, gratuita e entre as melhores do Brasil! Orgulho de fazer parte."
+        ],
+        comunidade: [
+          "Parabéns à Computação da UNEMAT pelo 77º lugar no Brasil no RUF 2026! Orgulho de Mato Grosso.",
+          "Celebrando essa conquista coletiva da UNEMAT — universidade pública, gratuita e de excelência!"
+        ]
+      };
+
+      function renderSugestoesRecado() {
+        const cat = el.mCategoria ? el.mCategoria.value : "comunidade";
+        const lista = SUGESTOES_RECADO[cat] || SUGESTOES_RECADO.comunidade;
+        el.sugestoesRecado.innerHTML = "";
+        lista.forEach((texto, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip-recado";
+          btn.textContent = `✨ Sugestão ${idx + 1}: ${texto.slice(0, 42)}…`;
+          btn.title = texto;
+          btn.addEventListener("click", () => {
+            el.mRecado.value = texto;
+            el.mRecado.focus();
+          });
+          el.sugestoesRecado.appendChild(btn);
+        });
+      }
 
       const canvasExp = document.createElement("canvas");
       canvasExp.width = TAM;
@@ -1191,6 +1269,11 @@
           definirStatus("Toque em 'Escolher foto' para começar.", false);
           solicitarPrevia();
         }
+      }
+
+      if (el.mCategoria) {
+        el.mCategoria.addEventListener("change", renderSugestoesRecado);
+        renderSugestoesRecado();
       }
 
       iniciar();
