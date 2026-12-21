@@ -36,7 +36,7 @@ class PageSpec:
 PAGES: list[PageSpec] = [
     PageSpec("curso/index.html", "curso", "../", "O Curso e Matriz"),
     PageSpec("horarios-2027-1/index.html", "horarios-2027-1", "../", "Horários 2027/1"),
-    PageSpec("horarios-2026-2/index.html", "horarios-2026-2", "../", "Horários 2026/2"),
+    PageSpec("horarios-2026-2/index.html", "horarios-2026-2", "../", "Horários 2026/2 (Arquivo)"),
     PageSpec("guia/index.html", "guia", "../", "Guia do Estudante"),
     PageSpec("estagio/index.html", "estagio", "../", "Guia do Estágio"),
     PageSpec("tcc/index.html", "tcc", "../", "Guia do TCC"),
@@ -120,13 +120,6 @@ def render_open(spec: PageSpec) -> str:
             "Horários 2027/1",
             active=(a == "horarios-2027-1"),
             badge=("Atual", "green"),
-        ),
-        nav_link(
-            f"{p}horarios-2026-2/",
-            "fa-solid fa-calendar-days",
-            "#009EE0",
-            "Horários 2026/2",
-            active=(a == "horarios-2026-2"),
         ),
         nav_link(f"{p}guia/", "fa-solid fa-book-open", "#34d399", "Guia do Estudante", active=(a == "guia")),
         nav_link(f"{p}estagio/", "fa-solid fa-briefcase", "#38bdf8", "Guia do Estágio", active=(a == "estagio")),
