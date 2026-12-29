@@ -247,28 +247,23 @@
   ],
   "contatos": [
     {
-      "papel": "Coordenador do Curso de Ciência da Computação",
-      "nome": "Prof. Dr. Carlos Alex Sander Juvêncio Gulo",
+      "papel": "Coordenação do Curso de Ciência da Computação",
+      "nome": "Atendimento institucional do curso (Alto Araguaia e Rondonópolis)",
       "email": "computacao.aia@unemat.br"
     },
     {
-      "papel": "Coordenador de Estágio",
-      "nome": "Prof. Chrystian Jheimes dos Santos",
-      "email": "chrystian.jheimes@unemat.br"
+      "papel": "Coordenação de Estágio",
+      "nome": "Consulte o(a) docente designado(a) no semestre no Portal de Estágio ou no SIGAA",
+      "email": ""
     },
     {
-      "papel": "Supervisor de Estágio I",
-      "nome": "Prof. Dr. Carlos Alex Sander Juvêncio Gulo",
-      "email": "sander@unemat.br"
+      "papel": "Supervisão de Estágio I e II",
+      "nome": "Consulte o(a) docente da disciplina no Portal de Estágio ou na sala do SIGAA",
+      "email": ""
     },
     {
-      "papel": "Supervisor de Estágio II",
-      "nome": "Prof. Chrystian Jheimes dos Santos",
-      "email": "chrystian.jheimes@unemat.br"
-    },
-    {
-      "papel": "Diretor Político, Pedagógico e Financeiro (DPPF) — Campus de Alto Araguaia",
-      "nome": "Prof. Dr. Caio Cesar Enside de Abreu",
+      "papel": "Diretoria Política, Pedagógica e Financeira (DPPF) — Câmpus de Alto Araguaia",
+      "nome": "Assina o Termo de Compromisso (Anexo IV) pela UNEMAT para estudantes de Alto Araguaia e de Rondonópolis",
       "email": "dppf.aia@unemat.br"
     }
   ],
