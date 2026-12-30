@@ -850,8 +850,33 @@
         applyFilters();
       });
 
-      fetch('../data/docentes.json', { cache: 'no-cache' })
-        .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      function buscarDocentes() {
+        const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 4000) : null;
+        return fetch('https://ialxnder.fly.dev/v1/docentes/publico', {
+          cache: 'no-cache',
+          signal: ctrl ? ctrl.signal : undefined,
+        })
+          .then((r) => {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+          })
+          .then((dados) => {
+            if (!dados || !Array.isArray(dados.docentes)) throw new Error('Formato inválido');
+            return dados;
+          })
+          .catch(() =>
+            fetch('../data/docentes.json', { cache: 'no-cache' }).then((r) => {
+              if (!r.ok) throw new Error('HTTP ' + r.status);
+              return r.json();
+            }),
+          )
+          .finally(() => {
+            if (timer) clearTimeout(timer);
+          });
+      }
+
+      buscarDocentes()
         .then((dados) => {
           const lista = Array.isArray(dados.docentes) ? dados.docentes : [];
           const historico = Array.isArray(dados.historico) ? dados.historico : [];
